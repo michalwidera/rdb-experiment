@@ -1,0 +1,11 @@
+ON /home/michal/github/retractordb/build/R651-Release/src/retractor/xretractor
+/home/michal/github/retractordb/build/R651-Release/src/retractor/xretractor - compiler & data processing tool.
+
+Usage: /home/michal/github/retractordb/build/R651-Release/src/retractor/xretractor queryfile [option]
+RDB_OPT_DEDUP_SUBSTRATES=ON
+RDB_OPT_SHARE_EQUIVALENT_SELECTS=ON
+RDB_OPT_COMMUTATIVE_ADD=ON
+RDB_OPT_FACTOR_MATCHED_HASH_TIMEMOVES=ON
+RDB_BENCH_PROBE=OFF
+RDB_OPT_SIMPLIFY_EXPRESSIONS=ON
+1692fd9751c456f62293a0eec715da9766d1b992c91dd0daec19378bc01e8c54  /home/michal/github/retractordb/build/R651-Release/src/retractor/xretractor

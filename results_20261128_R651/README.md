@@ -45,4 +45,16 @@ Kryteria 1-3 rozstrzyga jeden przebieg kontroli zgodności; kryteria 4-6 mogą b
 
 ## Stan
 
-Predeklaracja zapisana przed przebiegami; żaden przebieg kryteriów 1-6 na R jeszcze nie ruszył.
+Predeklaracja zapisana w `b25bd69`, przed przebiegami.
+
+**Kryteria 1-3, 2026-11-28: zachodzą na R `a11f1a1d` wobec czystej binarki pinu `7e5659f4` (`build/R648-Release`, `beab7385…`).**
+
+1. K24e: ziarno `20260818` 35 835 obserwacji, ziarno `20260820` 35 703, oba bajt w bajt jak `raw/campaign_seed*.csv`;
+2. K24f: ziarno `20260912` 36 162, ziarno `20260913` 36 089, oba bajt w bajt jak `raw/h10_*.csv`;
+3. kontrola zgodności (2026-11-28 19:14, skrypt SHA-256 `1540b712…`, `paper-arXiv` `2da2d7c`, katalog `run/compat-20261128-a11f1a1d`): `WYNIK: ZGODNY`, kod 0, 0 rozbieżności w siedmiu grupach. `plans` 715 (679 zgodnych, 36 odrzucanych przez oba silniki, 0 przyjętych dopiero teraz; wobec R648 +3 plany K18e z pinu korpusu `0517298`, jak przewidziano), kopie `current/` 170 bajtowo równych + 54 zgodnych modulo M1 = 224; `runs` 67/67; `artifacts` 48/48 (replay K18 67 plików: pin = silnik, plan pinu = plan S1/S2, dwa przebiegi silnika równe); `g3` 13/13; `fig:qrs` 3/3 kanały, 400 próbek, 0 NULL, 0 rozbieżności wartości, piki MLII `x=122,365`. Trzy wpisy pliku akceptacji nieużyte jak w R618, R631 i R648; plik bez zmian. Wyciąg z logu: [`compat-summary.txt`](compat-summary.txt); poza nagłówkiem, pinami, liczbą planów i czasami równy wyciągowi R648.
+
+Delta `7e5659f4..a11f1a1d` nie zmienia wydruku żadnego planu korpusu, nie odrzuca żadnego planu przyjmowanego na `7e5659f4` i nie zmienia wyniku żadnego przebiegu.
+
+**Kryterium 4 (przykłady), 2026-11-28:** 27/27 programów z `examples/` kompiluje się all-on (`1692fd97…`) i all-off (`f530d6ea…`) w obu trybach (`-c -m -q`, `-c -q`; kod 0, stderr puste), stdout bajtowo identyczny ON/OFF dla 27/27; trzy kontrole pozytywne dają różne listingi ON/OFF. Opisowo: źródła (`sources.sha256`), lista programów, tabela `census.tsv` i wszystkie 120 zrzutów (`dumps.sha256`) bajtowo równe R648 na `7e5659f4`. Dowody: [`examples/`](examples/), narzędzie `results_20261111_R618/tools/examples_census.sh` bez zmian.
+
+Kryteria 5 (tryb dowodowy) i 6 (dokumentacja przeciw `documentation-rdb` `e433a8d07ce690f55acb966e0ef9d5ca9351d8d3`, poprawka akapitu o rozplocie zatwierdzona przez autora 2026-11-28) jeszcze nie biegły.
