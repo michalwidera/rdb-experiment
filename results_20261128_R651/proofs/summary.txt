@@ -1,0 +1,51 @@
+# R651 kryterium 5 - tryb dowodowy (rdb-artifact REPRODUCE.md 6), 2026-11-28
+## katalog: swiezy, bin/checkout.sh rdb-artifact 5655500 z jedyna zmiana ENGINE_SNAPSHOT=a11f1a1d (to, co zapisze move_pin.sh --apply)
+16c16
+< ENGINE_SNAPSHOT="7e5659f4c070b39f1c1a711217fb98548ca60cf4"
+---
+> ENGINE_SNAPSHOT="a11f1a1ddeb3f6e3ec1e0ba5d577145ed99a1d8d"
+retractordb a11f1a1ddeb3f6e3ec1e0ba5d577145ed99a1d8d status_porcelain_lines=0
+rdb-experiment 0517298e5c3e8dca4156fa5c2901fe5c8661f895 status_porcelain_lines=0
+documentation-rdb e3e142b147cf19106af50271695f5efd0eb7c56f status_porcelain_lines=0 (kryterium 5; dla kryterium 6 przelaczona na e433a8d, docs/summary.txt)
+paper-arXiv 3acd046e86b78aa60f58d702a675563386e1c266 status_porcelain_lines=0
+## Lean
+lean-toolchain: leanprover/lean4:v4.36.0
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+verso 6674cf83c82a2c260bf5827d44e58f26568f7cbe
+.lake: nowy katalog kluczowany sciezka projektu (link-lake.sh); Mathlib z pamieci podrecznej lake exe cache get
+## install-lean.sh --no-upgrade-check: rc 0 (19:24:31-19:26:04)
+Completed successfully in 25829 ms!
+==> gotowe - teraz ./render.sh
+## render.sh: rc 0 (19:26:04-19:29:03), linie z warning/sorry: 0 (dwie linie ze slowem Warning to nazwa modulu Cache.Warning w logu budowy lake, nie ostrzezenia)
+AKSJOMATY: OK - 316 twierdzen Profs.* zalezy najwyzej od propext, Classical.choice i Quot.sound
+DOWODY: OK - kod Lean i dokumenty Verso sprawdzone bez bledow i ostrzezen.
+rozdzialy tekstowe: 10 (+ all-proofs.txt, README.txt)
+  all-proofs.txt
+  deinterleave.txt
+  engine-rules.txt
+  event-order.txt
+  exact-invertibility.txt
+  interleave-covering.txt
+  plan-composition.txt
+  plan-values.txt
+  shift-matching.txt
+  startup-boundaries.txt
+  sum-commutativity.txt
+## proof_manifest.tsv
+twierdzenia 242, TEST 126, POZA_ZAKRESEM 116, inne 0
+testy ProofOracle wskazane przez wiersze TEST: 73, wszystkie wsrod zaliczonych: tak
+## ctest (build/Debug w katalogu, CMAKE_HOME_DIRECTORY = katalog, cel test_proofOracle zbudowany, test_proofOracle sha256 0322f32b348d)
+ctest -R 'doc_drift_scalar_functions|proof_drift|ut_proofOracle' -LE valgrind -V
+  3: ZGODNY: 21 funkcji, 2 dokumentacji
+  1/4 Test   #3: doc_drift_scalar_functions .......   Passed    0.02 sec
+  6: Twierdzenia w Profs: 242, dotyczace silnika: 126, z testem: 126
+  6: Pokrycie: 100.0%
+  6: Werdykt: ZGODNY
+  2/4 Test   #6: proof_drift ......................   Passed    0.02 sec
+  3/4 Test #470: ut_proofOracle-setup .............   Passed    0.00 sec
+  471: [==========] Running 75 tests from 1 test suite.
+  471: [==========] 75 tests from 1 test suite ran. (1810 ms total)
+  471: [  PASSED  ] 75 tests.
+  4/4 Test #471: ut_proofOracle ...................   Passed    1.81 sec
+  The following tests passed:
+  100% tests passed, 0 tests failed out of 4
