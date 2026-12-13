@@ -35,7 +35,7 @@ Question: does automatic recognition of a common materialized subplan give at le
 
 - Gates 21/21 `PASS`, classification `clean`; negative controls clean; public results identical in every family.
 - Work counter against `FLINK_NATURAL`: 87.504% (F9-R2), 87.508% (F9-R1), 87.511% (F9-X).
-- Matrix: 1440/1440 cells (3 families x 6 values of `Q` x 4 profiles x 20 blocks), `lost_records` 0, no cell over its slot budget; the worst p99 share was 34.5% of the slot (F9-R1, `NO_R1_FACTOR`, `Q=32`, block 20).
+- Matrix: 1440/1440 cells (3 families x 6 values of `Q` x 4 profiles x 20 blocks), `lost_records` 0; the worst p99 share was 34.5% of the shortest slot (F9-R1, `NO_R1_FACTOR`, `Q=32`, block 20), so the stop criterion STOP-8 of `verdict.py` holds in every run. Single slots did overrun (corrected on 2026-12-13, post hoc, retractordb #678): of 7,198,560 compute times, 184 are above the longest slot of their family (in 173 runs; 25 at `Q=8`; the longest 987.103 ms) and 264 above the shortest one, the measure of the calibration. Their cause is not determined, and the verdict does not depend on them. This line said "no cell over its slot budget" until then; see the correction at the end of `WERDYKT.md`.
 - Two point predictions for `Q=1` missed and are reported, not hidden: the reduction against `FLINK_NATURAL` was 100.000% in F9-R2 (predicted 0.000%) and -0.011% in F9-X (predicted -25.000%). `Q=1` is outside the decisive cell, so the verdict stands.
 
 ## Claim boundaries (`WERDYKT.md`, "Granice twierdzenia")

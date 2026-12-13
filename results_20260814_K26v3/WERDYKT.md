@@ -81,6 +81,7 @@ identyczność wyników publicznych potwierdzona w każdej rodzinie.
 * Żadna komórka nie przekroczyła slotu. Najgorszy udział `p99` to **34,5%**
   (F9-R1, `NO_R1_FACTOR`, `Q=32`, blok 20). Ogon, który w kalibracji dał dwa
   przekroczenia na 11 988 slotów, w macierzy nie wystąpił ani razu.
+* Odsyłacz dopisany 2026-12-13: zdanie powyżej o ogonie jest nieprawdziwe, zob. *Sprostowanie (2026-12-13, po kampanii)* na końcu pliku.
 
 ### Dwa chybione przewidywania punktowe przy `Q=1`
 
@@ -157,3 +158,17 @@ Reguły metodyczne, które ta iteracja potwierdziła:
 | Oś czasu P8 (`chain.log`, logi rodzin) | `artifacts/K26v3/k26v3_control/` — **jedyna kopia**, nie ma jej w archiwach |
 | ANEKS-0/ANEKS-1 | `results/` — poza git, sumy powyżej |
 | Dokument prowadzący kampanię | `paper-arXiv/debs/plan-K26v3.md` |
+
+## Sprostowanie (2026-12-13, po kampanii)
+
+Zdanie z sekcji *Jakość pomiaru*, że ogon z kalibracji „w macierzy nie wystąpił ani razu”, jest nieprawdziwe. Wykryła to wewnętrzna recenzja artykułu z 2026-12-12 (retractordb #678, P0.2). Potwierdza to skrypt artefaktu `bin/check_k26v3_slots.py` (`rdb-artifact` `fd900ac`), uruchomiony na trzech niezmienionych archiwach `K26v3-P8-F9-*.tar.gz`, których SHA-256, rozmiar i liczba pozycji zgadzają się z `K26v3-P8_raw.index.tsv`. Skrypt odtwarza z każdej z 1 440 sond medianę i `p99` zapisane w `matrix/timing.tsv` (1 440/1 440 zgodnych), więc liczy na tych samych danych, z których powstał werdykt.
+
+Wynik na 7 198 560 slotach macierzy:
+
+* **264** pomiary `compute_ns` powyżej najkrótszego slotu rodziny (13,333333 ms dla F9-R1 i F9-X, 40 ms dla F9-R2), w 241 przebiegach. To ta sama miara, którą `calib/analyze_calib.py` policzył w kalibracji jako dwa przekroczenia na 11 988 slotów. W macierzy jej częstość jest niższa (0,0037% wobec 0,0167%), ale nie zerowa.
+* **184** z nich (0,00256%, w 173 przebiegach) przekracza także najdłuższy slot rodziny (26,666667 ms dla F9-R1 i F9-X, 40 ms dla F9-R2), więc są przekroczeniami pewnymi. Przy `Q=8` jest ich 25 w 24 przebiegach. Najdłuższy pojedynczy czas to 987,103 ms (F9-R1, `NO_R1_FACTOR`, `Q=32`, blok 20, ten sam przebieg co najgorszy udział `p99`).
+* 184 przekroczenia występują we wszystkich czterech profilach: `DEFAULT` 41, `NO_R1_FACTOR` 58, `NO_R1_NO_R2` 42, `NO_R2_CANON` 43. Przyczyna opóźnień nie została ustalona.
+
+Sonda nie zapisuje długości każdego slotu, więc dokładna liczba przekroczeń leży między 184 a 264.
+
+Werdykt się nie zmienia. Kryterium jakości pomiaru w `verdict.py` (STOP-8: zgubiony rekord albo `p99` powyżej 80% najkrótszego slotu) dotyczy całych przebiegów i jest spełnione w każdym z nich: `lost_records` 0, najgorszy udział `p99` 34,545%. Zdanie „Żadna komórka nie przekroczyła slotu” jest prawdziwe tylko w tym znaczeniu: żaden przebieg nie przekroczył slotu w `p99`. Ocenę pojedynczych przekroczeń wykonano po fakcie i nie była predeklarowana. Archiwa, `manifest.sha256`, `PREDEKLARACJA.md`, `verdict.py` i `matrix/` nie zmieniły się. Treści powyżej nie zmieniono poza dopisaniem odsyłacza w *Jakość pomiaru*.
