@@ -1,0 +1,14 @@
+key	value
+engine_sha	6d2fabdd43894f4a67e7e42e660a912016586b82
+kernel	6.8.0-2049-raspi-realtime
+cpu_online	0-3
+cpu_pinning	isolcpus=3 nohz_full=3 rcu_nocbs=3
+cpu_isolated	3
+governor	performance
+arch	aarch64
+model	Raspberry Pi 400 Rev 1.0
+os	Ubuntu 24.04.4 LTS
+gcc	gcc (Ubuntu 14.2.0-4ubuntu2~24.04.2) 14.2.0
+systemd	systemd 255 (255.4-1ubuntu8.18)
+temp_c_at_freeze	35.537
+mem_total_mb	3784
