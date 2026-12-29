@@ -4705,3 +4705,10 @@ Metryka zgłoszenia z 2026-12-18 obniżyła ocenę metody, bo kampania K26v3 roz
 ## 2026-12-28 - H9: ile ceny czasowej pochodzi z zapisu `.meta` strumieni w pamięci, pomiar orientacyjny na x86-64
 
 Do wydania 0.1.17 silnik przy każdym rekordzie strumienia w pamięci otwierał, dopisywał i zamykał plik z jego indeksem `NULL`. Substraty H9 są w pamięci, więc K26v3 i R593 mierzyły także ten zapis. Od 0.1.18 indeks istnieje tylko w pamięci (retractordb #711), a ten silnik wejdzie do artefaktu (retractordb #735). Katalog `results_20261228_H9_meta_index/`: silnik `9732a1c769f3e3c559930411af033ddc638df623` w czterech profilach H9, z indeksem w pliku i w pamięci; x86-64 pod WSL2, bez predeklaracji. Cena mediany `DEFAULT`/ablacja przy Q=8 w trybie szybkim (F9-R2, F9-R1, F9-X): 0,917 / 0,998 / 0,739 z plikiem i 0,981 / 0,994 / 0,948 bez pliku. Przy Q=1 cena F9-R1 spada z 1,716 do 1,034, a F9-X z 1,576 do 1,049. Większość zysku czasu i większość straty przy małym Q pochodziła więc z zapisu `.meta`, a nie z obliczeń. Liczniki `LOGICAL` i `WORK` w 84 komórkach P6 są równe archiwum R593 bajt w bajt, więc redukcje zapisu zostają. Wariant z plikiem daje na x86-64 ceny bliskie K26v3 z pi400, co czyni z trybu szybkiego użyteczną sondę przed kampanią. Werdykty K26v3 i R593 bez zmian: dotyczą silnika, który mierzyły. Czasy H9, K6c i 360 Hz wymagają na 0.1.18 powtórki na pi400 z kryteriami zapisanymi przed pomiarem.
+
+## 2026-12-29T14:53:07+01:00 — results_20261229_R735_K18f / rate_r735k18f / study_1
+
+- wynik: sukces
+- commit kodu: `6d2fabdd43894f4a67e7e42e660a912016586b82`
+- parametry: rate_hz=360, clients=1, samples=20000, sink=null
+- dane: `results_20261229_R735_K18f/rate_r735k18f/study_01`
