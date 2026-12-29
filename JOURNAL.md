@@ -4712,3 +4712,7 @@ Do wydania 0.1.17 silnik przy każdym rekordzie strumienia w pamięci otwierał,
 - commit kodu: `6d2fabdd43894f4a67e7e42e660a912016586b82`
 - parametry: rate_hz=360, clients=1, samples=20000, sink=null
 - dane: `results_20261229_R735_K18f/rate_r735k18f/study_01`
+
+## 2026-12-29 - R735 K18f: kotwica 360 Hz na silniku 0.1.18 (`6d2fabdd`) potwierdzona
+
+Powtórzenie R648 K18e na kandydacie wydania 0.1.18, `6d2fabdd43894f4a67e7e42e660a912016586b82` (retractordb #735), w `results_20261229_R735_K18f/`, gałąź `experiment/20261229_R735`, kryteria zapisane przed pomiarem. exactness/replay: 67 plików, zero różnic, listy sum bajt w bajt równe R648 K18e; round-trip `a2 == a`, `b2 == b` bez rekordu zastępczego (a2=19 996, b2=19 997). 360 Hz: 19 999 interwałów bez dziury, E1 mediana 265,9 µs, p99 424,7 µs, max 524,0 µs (18,9% budżetu slotu), queue-emission mediana 313,8 µs, p99 531,6 µs, p99,9 595,7 µs, max 686,8 µs (24,7%), wake_lag mediana 21,6 µs, max 68,7 µs. Mediana E1 jest o 69% niższa niż w R648 K18e. To jeden przebieg na każdej rewizji, więc różnicy nie przypisuję silnikowi. Bez powtórzeń i odstępstw; w trakcie pomiaru nikt nie odpytywał workera. Następny krok kampanii #735: K6c.
