@@ -4805,3 +4805,7 @@ Powtórzenie R648 K18e na kandydacie wydania 0.1.18, `6d2fabdd43894f4a67e7e42e66
 - komorki wykluczone decyzja: brak
 - przebiegow: 120
 - dane: `results_20261229_R735_K6c/ablation/study_07_W9`
+
+## 2026-12-29 - R735 K6c: na silniku 0.1.18 (`6d2fabdd`) A=0, B=13, C=0, regresja `W3_d3` zniknęła
+
+Pełna powtórka K6c na kandydacie wydania 0.1.18, `6d2fabdd43894f4a67e7e42e660a912016586b82` (retractordb #735), w `results_20261229_R735_K6c/`, gałąź `experiment/20261229_R735`, kryteria zapisane przed pomiarem. Nowa kalibracja, Tier A (3450 kompilacji) i Tier B (13 komórek, 780 przebiegów). Kampania ważna: żaden z sześciu warunków unieważniających nie zaszedł, kontrole `W5_Q32` 1,001 i `W7_Q32` 0,994. Wszystkie komórki są neutralne, ilorazy od 0,980 do 1,046. `W3_d3`, regresja w K6c (1,103) i R593 (1,113), ma 1,006 (W3 i W7 biegły w tempie dwukrotnie wyższym niż wtedy, według nowej kalibracji); `W9_Q08`, najbliższa progu poprawy w K6c (0,913), ma 0,980. `W8_Q32` wypadła z Tier B według reguły zapisanej przed pomiarem: średnia 110% slotu. Największy koszt kompilacji: `W4_Q32`, 15,86 na 23,49 ms (1,482). Kampania nie rozdziela przyczyn różnicy wobec wcześniejszych silników. Hipoteza: zapis `.meta` strumieni w pamięci, usunięty w #711; dla planów K6c nie ma porównania dwóch budów tej samej rewizji. Bez zatrzymań, wznowień i odstępstw. Następny krok kampanii #735: H9.

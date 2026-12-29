@@ -124,3 +124,63 @@ git fetch origin && git reset --hard origin/experiment/20261229_R735
 Surowe archiwa siedmiu badań (`raw.tar.gz`, poza git) zostają na workerze do skopiowania i sprawdzenia z indeksami sum, które harness commituje.
 
 Czas na tym samym workerze: kalibracja K6c poniżej godziny, Tier A 20 min, Tier B w R593 z restartami 2 h 45 min.
+
+## Wynik
+
+**Kampania ważna, 2026-12-29: klasa A = 0, klasa B = 13, klasa C = 0.** Żaden z sześciu warunków unieważniających nie zaszedł. Mniejszy plan nie skraca czasu slotu o 10% w żadnej komórce i w żadnej go tyle nie wydłuża. Regresja `W3_d3`, obecna w K6c (1,103) i w R593 (1,113), na tym silniku nie występuje (1,006). Rodzina W3 biegła teraz w dwukrotnie wyższym tempie, więc ta zmiana nie zależy wyłącznie od silnika.
+
+Mediany w mikrosekundach. Iloraz to `ALGSTRUCT`/`STRUCT`, poniżej 1 oznacza zysk z przepisań. Dwie ostatnie kolumny pokazują wcześniejsze kampanie na starszych silnikach; ich danych nie łączymy z tą kampanią.
+
+| Komórka | `STRUCT` | `ALGSTRUCT` | iloraz [95% CI] | klasa | R593 | K6c |
+|---|---:|---:|---|:--:|---:|---:|
+| `W2_Q01` | 61,34 | 60,70 | 0,990 [0,985; 1,002] | B | 1,032 (B) | 1,064 (B) |
+| `W2_Q08` | 406,09 | 407,33 | 1,003 [1,000; 1,007] | B | 1,068 (B) | 1,061 (B) |
+| `W2_Q32` | 1617,43 | 1617,95 | 1,000 [0,996; 1,006] | B | 0,992 (B) | 0,991 (B) |
+| `W3_d1` | 404,45 | 405,33 | 1,002 [0,999; 1,008] | B | 1,066 (B) | 1,056 (B) |
+| `W3_d3` | 397,70 | 400,16 | 1,006 [1,003; 1,009] | B | 1,113 (C) | 1,103 (C) |
+| `W4_Q08` | 4625,48 | 4678,80 | 1,012 [1,009; 1,014] | B | 1,010 (B) | 1,002 (B) |
+| `W4_Q32` | 18273,88 | 18481,50 | 1,011 [1,010; 1,015] | B | 1,001 (B) | 0,998 (B) |
+| `W5_Q32` (kontrola) | 1675,17 | 1676,54 | 1,001 [0,998; 1,008] | B | 0,999 (B) | 1,019 (B) |
+| `W7_Q32` (kontrola) | 2060,75 | 2048,87 | 0,994 [0,991; 0,999] | B | 0,998 (B) | 1,006 (B) |
+| `W8_Q01` | 104,31 | 109,12 | 1,046 [1,033; 1,061] | B | 1,005 (B) | 0,996 (B) |
+| `W8_Q08` | 462,78 | 465,43 | 1,006 [1,002; 1,011] | B | 1,078 (B) | 0,990 (B) |
+| `W9_Q08` | 535,70 | 525,15 | 0,980 [0,970; 0,989] | B | 0,906 (B) | 0,913 (B) |
+| `W9_Q32` | 2005,32 | 2018,87 | 1,007 [1,001; 1,011] | B | 0,983 (B) | 0,965 (B) |
+
+Przedział leży w całości powyżej 1 w sześciu komórkach (`W3_d3`, `W4_Q08`, `W4_Q32`, `W8_Q01`, `W8_Q08`, `W9_Q32`), z ilorazami od 1,006 do 1,046. W całości poniżej 1 leży w `W9_Q08` (0,980) i w kontroli `W7_Q32` (0,994). Kontrola pokazuje, że różnica do 0,6% pojawia się także przy identycznych planach.
+
+### Warunki unieważniające
+
+| Nr | Warunek | Stan | Dowód |
+|---|---|---|---|
+| 1 | kontrola negatywna w klasie A albo C | nie zaszedł | `W5_Q32` i `W7_Q32` w klasie B |
+| 2 | wynik się zmienił | nie zaszedł | jedna suma artefaktów na komórkę i stan R1; w siedmiu komórkach z różnicą między stanami R1 relacja Obs potwierdzona 7/7, sumy z PC równe sumom z workera (`results/check_obs_r1.md`) |
+| 3 | środowisko | nie zaszedł | harness wymaga wątku `SCHED_FIFO` 50 w każdym przebiegu; governor `performance` na czterech rdzeniach przed każdym badaniem; `throttled=0x0` przed każdym badaniem i po nim; najwyższa temperatura 37,5°C |
+| 4 | liczniki planu niezgodne z K5 | nie zaszedł | `check_counters.py` w skalach 1, 6, 12 i 24: po 230 kompilacji i 46 porównań, zero niezgodności; w Tier A `r1`, `r2`, liczba węzłów i tokeny `FROM` równe K6c w 230 z 230 par |
+| 5 | defekt silnika | nie zaszedł | 780 z 780 przebiegów z kodem 0 |
+| 6 | tempo albo slot niejednakowe w komórce | nie zaszedł | 13 komórek sprawdzonych, zero różnic |
+
+`state_after.md` pokazuje governor `ondemand`, bo harness przywraca go przed zapisaniem tego pliku. Tak samo jest w K6c i R593.
+
+### Kalibracja
+
+Mnożnik tempa: W2, W5, W7 i W9 - 12, W3 - 24, W4 - 1. W3 i W7 dostały tempo dwukrotnie wyższe niż w K6c i R593, pozostałe rodziny takie samo. Komórka `W8_Q32` wypadła z Tier B według reguły zapisanej przed pomiarem: średni czas obliczeń po rozgrzewce to 110% slotu. Zostało 13 komórek i 780 przebiegów. W sześciu parach komórka i profil największe p99 z 15 przebiegów przekroczyło połowę slotu, najwyżej do 53%. To ostrzeżenie, a nie warunek unieważniający. W żadnym z 780 przebiegów czas obliczeń po rozgrzewce nie przekroczył długości slotu, nawet w maksimum.
+
+### Metryki opisowe
+
+- **p99 czasu slotu i opóźnienie emisji:** żadna komórka nie trafiłaby do klasy A ani C. Zakres ilorazów: p99 `compute_ns` od 0,977 do 1,012; mediana opóźnienia emisji od 0,981 do 1,018; p99,9 opóźnienia emisji od 0,964 do 1,058.
+- **Czas kompilacji (46 przypadków):** sześć w klasie A (od 0,869 do 0,896: `W2_Q04`, `W2_Q08`, `W2_Q16`, `W3_d1`, `W3_d2`, `W3_d3`), 35 w klasie B, pięć w klasie C (`W4_Q08` 1,142, `W4_Q16` 1,266, `W4_Q32` 1,482, `W8_Q32` 1,108, `W9_Q02` 1,221). Największy koszt ma `W4_Q32`: 15,86 ms dla `STRUCT` i 23,49 ms dla `ALGSTRUCT`.
+- **Rozmiar planu:** R1 usuwa jeden węzeł, a w `W3_d3` trzy, oraz od 1,5% (`W8_Q01`) do 30,0% (`W2_Q01`) tokenów.
+- **Trwała materializacja:** w siedmiu komórkach z warunku 2 profile z R1 zapisują o 0,06-0,75% bajtów więcej, bo R1 skraca ogon od `fcc5a444` i najdłuższy strumień komórki ma dwa rekordy więcej. W pozostałych sześciu komórkach bajty są identyczne. W K6c były identyczne we wszystkich 13. W pamięci R2 zmniejsza materializację `W9_Q08` i `W9_Q32` o połowę, ze 122 624 do 61 312 bajtów.
+- **Udział slotu w W8 (kalibracja, najgorszy przebieg):** `W8_Q01` średnia 6,9% i p99 11,6%; `W8_Q08` 29,0% i 36,5%; `W8_Q32` 110,2% i 129,0%.
+- **Narzut sondy:** cztery odczyty zegara po 45 ns to 0,30% najmniejszej mediany (60,22 µs, `W2_Q01`, `STRUCT_R1`). Koszt odczytu pochodzi z artykułu; ta kampania go nie mierzyła.
+
+### Czego ta kampania nie rozstrzyga
+
+Kampania nie wskazuje przyczyny różnicy wobec K6c i R593, bo między rewizjami zmieniło się więcej niż zapis `.meta`, a W3 i W7 miały też inne tempo. W czterech komórkach widać, gdzie różnica powstaje: w `W2_Q08`, `W3_d1`, `W3_d3` i `W8_Q08` mediana `STRUCT` jest taka jak w R593 (do 4 µs), a mediana `ALGSTRUCT` jest niższa o 26-41 µs. `W2_Q08` i `W8_Q08` biegły przy tym w niezmienionym tempie. Pasuje to do hipotezy, że wcześniejszą stratę dawał zapis `.meta` strumieni w pamięci, usunięty w #711. Rozstrzygnęłoby to porównanie dwóch budów tej samej rewizji na planach K6c, takie jak w `results_20261228_H9_meta_index/` dla H9. Dla K6c nikt go nie wykonał.
+
+### Przebieg
+
+Usługa wystartowała o 14:54:09 i skończyła o 18:16:33. Każdy z dziewięciu kroków wystartował dokładnie raz; między krokami worker się restartował (`results/chain.log`). Nie było zatrzymań, wznowień ani odrzuconych przebiegów. Od startu do zebrania wyników o 18:20:58 sesja prowadząca pomiar nie logowała się na workera, a postęp czytała z GitHuba. Wiersz `date: write error: Broken pipe` w `chain.log` pochodzi z zatrzymania próbnika metryk po ostatnim przebiegu W8.
+
+Siedem surowych archiwów zgadza się plik po pliku z indeksami `raw.index.tsv`. Leżą poza git, na workerze i na komputerze autora; ich sumy zapisuje `artifacts/R735/k6c_raw/raw.sha256`.

@@ -1,0 +1,56 @@
+{
+  "cases": [
+    "W2_Q01",
+    "W2_Q08",
+    "W2_Q32",
+    "W3_d1",
+    "W3_d3",
+    "W4_Q08",
+    "W4_Q32",
+    "W5_Q32",
+    "W7_Q32",
+    "W8_Q01",
+    "W8_Q08",
+    "W9_Q08",
+    "W9_Q32"
+  ],
+  "split": [
+    "W2_Q01",
+    "W2_Q08",
+    "W2_Q32",
+    "W3_d1",
+    "W3_d3",
+    "W4_Q08",
+    "W4_Q32"
+  ],
+  "confirmed": {
+    "W2_Q01": {
+      "R1_ON": "6c17e40bcaa24fecad0623501197ead6b337ae2792a46bac7614c0024112ba06",
+      "R1_OFF": "a93ec5bd5c4869b79751e590f6ed40e23df83b6930a6e2918c812ebb13074d34"
+    },
+    "W2_Q08": {
+      "R1_ON": "9b589f92308746a48df5ba2dd14f9915bdff643351f7f8fefc8f1686f9d4c6d8",
+      "R1_OFF": "9df4790b0af0e849a728cc3987eda0b5404032511ee96b39506d7a0f8efeedcb"
+    },
+    "W2_Q32": {
+      "R1_ON": "7e225c3687367ec6b2015b6e7052494970a1b6fc27eef939cc98781eeb5d8c5d",
+      "R1_OFF": "3a226855509460ff7e0ee51b9f2c7825d4509bcd71223443e523f30986cb9841"
+    },
+    "W3_d1": {
+      "R1_ON": "337c2c53a5e61f916bc63b5a0b4e1849dc06f545fcc404777528b49f0772037e",
+      "R1_OFF": "2b3c7a27de08d550700fadf981fc08849380c02b5265718131a40b291993c25f"
+    },
+    "W3_d3": {
+      "R1_ON": "6a904838d67be7513e883d5085be09659d32f512fd5793cdc7ffce55a87c1e27",
+      "R1_OFF": "c1f5098a3eaea80bedfbe36a0bf222f38003c530888d8c3796fddc0052ce5022"
+    },
+    "W4_Q08": {
+      "R1_ON": "cb235b4b5f59a3d7d62001b407e43f98e519f6e8853e5e1ffc0b9e1f06682e9c",
+      "R1_OFF": "686cf8eac61ed07689eab1b47cf24cb12d8ec5004874b41853ed93e0a92bffab"
+    },
+    "W4_Q32": {
+      "R1_ON": "b1614c273c05cfa9b294f40d74c27988c50b3083109cd5a58b1d746b2dc5c5de",
+      "R1_OFF": "bab555a5154243ba6dc3c28c2c08971c6f539d6004cddbd77e4486243b85387d"
+    }
+  }
+}
