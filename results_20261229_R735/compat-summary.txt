@@ -1,0 +1,56 @@
+== zgodnosc wsteczna korpusu artykulu (2026-12-29 11:44)
+silnik pod testem: <github>/retractordb/build/R735-Release/src/retractor/xretractor
+  Branch: dev/muro:6d2fabdd, sha256 7ab346863790, RDB_OPT_DEDUP_SUBSTRATES=ON RDB_OPT_SHARE_EQUIVALENT_SELECTS=ON RDB_OPT_COMMUTATIVE_ADD=ON RDB_OPT_FACTOR_MATCHED_HASH_TIMEMOVES=ON RDB_BENCH_PROBE=OFF RDB_OPT_SIMPLIFY_EXPRESSIONS=ON 
+odniesienie (binarka pinu): <github>/retractordb/build/issue735/pinbin/rdb-c4e3eddfb434-h9-DEFAULT-linux-x86_64/bin/xretractor
+  Branch: :c4e3eddf, sha256 da73396cd6f1, RDB_OPT_DEDUP_SUBSTRATES=ON RDB_OPT_SHARE_EQUIVALENT_SELECTS=ON RDB_OPT_COMMUTATIVE_ADD=ON RDB_OPT_FACTOR_MATCHED_HASH_TIMEMOVES=ON RDB_BENCH_PROBE=ON RDB_OPT_SIMPLIFY_EXPRESSIONS=ON 
+piny z MANIFEST.md: retractordb c4e3eddfb434d0709169d8d573889f45cae7d655, rdb-experiment d7cfb28fddf534406b9ab5ff0a723cfe081eb3b7
+plany: po migracji M1, S1, S2 (domyslnie)
+UWAGA: rdb-experiment stoi na e656db7; korpus brany jest z pinu
+akceptacje: <github>/paper-arXiv/measurment-tool/check_backward_corpus_compatibility.accepted
+migracja M1 (<github>/retractordb/build/issue735/dowod-R735/compat/migration.tsv): BOTHFAIL=36 RESIDUAL=301 SAME=387 
+migracja S1/S2: MIGRATED=465 PROBED=35 SAME=224 FILE=1995 przyrostkowe=598
+  COUNT plany=724 odrzucane_na_obu=36 przyjete_dopiero_teraz=0
+  COUNT kopie_current_zgodne=170 kopie_current_zgodne_modulo_m1=54
+  czas 35 s
+  COUNT przebiegi=67 (po dwa: pin i silnik pod testem)
+  czas 105 s
+  k18/replay: pin~silnik: rc 0/0: OK: compared=67 nonempty_data=16 excluded_bytes_per_meta=8;silnik plan pinu~silnik S1/S2: rc 0/0: OK: compared=67 nonempty_data=16 excluded_bytes_per_meta=8;silnik x2: rc 0/0: OK: compared=67 nonempty_data=16 excluded_bytes_per_meta=8;
+  COUNT drzewa=48 (K18, K6c skali 36, fig:qrs)
+  czas 118 s
+  COUNT przypadki=13
+  czas 10 s
+  ziarno 20260818: 35835 obserwacji, bajt w bajt jak campaign_seed20260818.csv
+  ziarno 20260820: 35703 obserwacji, bajt w bajt jak campaign_seed20260820.csv
+  czas 48 s
+  ziarno 20260912: 36162 obserwacji, bajt w bajt jak h10_20260912.csv
+  ziarno 20260913: 36089 obserwacji, bajt w bajt jak h10_20260913.csv
+  czas 36 s
+  fig:qrs-migrated: kanaly 3/3, probki [400, 400, 400], NULL [0, 0, 0], rozbieznosci wartosci wobec pinu [0, 0, 0], piki MLII x=122,365 (przypiete 122,365), xqry rc 0, serwer rc 0
+  czas 10 s
+== podsumowanie
+grupa      porownano   zgodne rozbieznosci  zaakceptowane  zapatchowane   inne
+plans            724      387          301              0           500     36
+runs              67       14           53              0            67      0
+artifacts         48       14           34              0            47      0
+g3                13       13            0              0            13      0
+k24e               2        2            0              0             2      0
+k24f               2        2            0              0             2      0
+ecg                1        1            0              0             0      0
+NIEUZYTE akceptacje (wynik juz inny albo pozycja zgodna - usun wpis):
+  plans exp/results_20260801_K22v2/tasks/M1/F3_multirate/rql/core.rql [7f16f48688a4]
+  plans exp/results_20260808_K23/pilot/diag_X_named.rql [06fa7fc37035]
+  plans exp/results_20260808_K23v2/pilot/diag_X_named.rql [06fa7fc37035]
+  runs k6c/W8_Q01 [f6f1e97a889d]
+  runs k6c/W8_Q02 [aac56a04c1e6]
+  runs k6c/W8_Q04 [d2fd5fffe4c1]
+  runs k6c/W8_Q08 [1d3c5b1ebbc3]
+  runs k6c/W8_Q16 [e8e1ca2185f3]
+  runs k6c/W8_Q32 [9be89c084112]
+  artifacts k6c/W8_Q01 [e3e9680a18c9]
+  artifacts k6c/W8_Q02 [66c4e40d7e63]
+  artifacts k6c/W8_Q04 [127235200cd5]
+  artifacts k6c/W8_Q08 [62c08dd4b0cf]
+  artifacts k6c/W8_Q16 [0a45a9440311]
+  artifacts k6c/W8_Q32 [fd6c0d322132]
+raport: <github>/retractordb/build/issue735/dowod-R735/compat/report.txt
+WYNIK: ROZBIEZNOSC - 388 niezaakceptowanych

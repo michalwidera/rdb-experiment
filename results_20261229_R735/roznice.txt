@@ -1,0 +1,25 @@
+$ roznice.py --self-test
+ok  plan: ta sama tresc: rowne
+ok  plan: inna kolejnosc: sama kolejnosc wezlow (#280)
+ok  plan: inna nazwa: inna nazwa substratu, ta sama tresc (#280)
+ok  plan: zle wskazanie: INNE
+ok  plan: inny interwal: INNE
+ok  plan: inne przesuniecie: INNE
+ok  plan: brak wezla: INNE
+ok  pliki: brak .meta w pamieci: {'brak .meta strumienia w pamieci (#711)': 1, 'rowne': 3}
+ok  pliki: inna nazwa .desc: {'inna nazwa substratu, ta sama tresc (#280)': 1, 'rowne': 3}
+ok  pliki: brak danych: True
+ok  pliki: brak .meta przy danych: True
+ok  pliki: inna tresc: True
+ok  pliki: plik nadmiarowy: True
+ok  pliki: inna nazwa strumienia publicznego: True
+self-test: 14 z 14
+
+$ roznice.py <katalog --work>
+plans: rozbieznosci 301; {'inna nazwa substratu, ta sama tresc (#280)': 19, 'sama kolejnosc wezlow (#280)': 282}
+runs: pozycji 67, z roznicami 53; pliki: {'brak .meta strumienia w pamieci (#711)': 160, 'inna nazwa substratu, ta sama tresc (#280)': 5, 'rowne': 3940}
+runs, kody wyjscia (pin, silnik): {('rc=0', 'rc=0'): 67}
+artifacts: pozycji 48, z roznicami 34; pliki: {'brak .meta strumienia w pamieci (#711)': 118, 'rowne': 3075}
+K18 replay, pin wobec silnika: {'rowne': 67}
+K18 replay, dwa przebiegi silnika: {'rowne': 67}
+WYNIK: tylko dwie znane przyczyny (#711, #280)

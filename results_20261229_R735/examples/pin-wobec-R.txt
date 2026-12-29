@@ -1,0 +1,7 @@
+examples/candlestick/candlestick.rql [-c -q]: sama kolejnosc wezlow (#280)
+examples/candlestick/candlestick.rql [-c -m -q]: te same wiersze w innej kolejnosci
+examples/ecg/rec205_h10/rec205-offload.rql [-c -q]: sama kolejnosc wezlow (#280)
+examples/ecg/rec205_h10/rec205-offload.rql [-c -m -q]: te same wiersze w innej kolejnosci
+examples/issue-set/multi-read/issue-multiple-read-form-one-file.rql [-c -q]: sama kolejnosc wezlow (#280)
+examples/issue-set/multi-read/issue-multiple-read-form-one-file.rql [-c -m -q]: te same wiersze w innej kolejnosci
+27 programow, 54 wydrukow: {'rowne': 48, 'sama kolejnosc wezlow (#280)': 3, 'te same wiersze w innej kolejnosci': 3}

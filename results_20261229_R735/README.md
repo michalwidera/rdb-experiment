@@ -56,4 +56,23 @@ Wynik jest **POTWIERDZONY**, gdy wszystkie warunki zachodzą jednocześnie:
 
 ## Stan
 
-Kryteria zapisane 2026-12-29, przed przebiegami na R. Wyniki dopisuje osobny commit.
+**POTWIERDZONY 2026-12-29: wszystkie sześć kryteriów zachodzi na R `6d2fabdd43894f4a67e7e42e660a912016586b82`.** Kryteria zapisał commit `e656db74252fb6d16ce850740714323659b100c4`, przed przebiegami. Żaden przebieg nie był powtarzany.
+
+1. **K24e:** ziarno `20260818` 35 835 obserwacji, ziarno `20260820` 35 703, oba bajt w bajt jak zapisane CSV.
+2. **K24f:** ziarno `20260912` 36 162 obserwacje, ziarno `20260913` 36 089, oba bajt w bajt jak zapisane CSV.
+3. **Zgodność wsteczna:** `roznice.py` kończy się kodem 0, każda różnica ma jedną z dwóch zapowiedzianych przyczyn. Liczby są te same co w próbie. Skrypt kontroli zakończył się kodem 1, bo plik akceptacji nie był odnawiany; to też było zapowiedziane. Wyciągi: [`compat-summary.txt`](compat-summary.txt), [`roznice.txt`](roznice.txt).
+
+   | Grupa | Pozycje | Równe | Różne | Przyczyny różnic |
+   |---|---|---|---|---|
+   | `plans` | 724 | 387 | 301 | 282 planów: sama kolejność węzłów; 19 planów: inna nazwa substratu (#280). Pozostałe 36 planów odrzucają oba silniki |
+   | `runs` | 67 | 14 | 53 | 160 plików `.meta` strumieni w pamięci (#711), 5 plików pod inną nazwą substratu (#280); 3940 plików równych; kody wyjścia równe w 67 z 67 |
+   | `artifacts` | 48 | 14 | 34 | 118 plików `.meta` strumieni w pamięci (#711); 3075 plików równych |
+   | `g3` | 13 | 13 | 0 | |
+   | `ecg` | 1 | 1 | 0 | trzy kanały po 400 próbek, bez NULL, piki MLII `x=122,365` |
+
+   Replay K18: 67 plików równych między pinem a R i między dwoma przebiegami R.
+4. **Przykłady:** 27 z 27 programów kompiluje się all-on i all-off w obu trybach, stdout bajtowo identyczny ON/OFF; trzy kontrole pozytywne dają różne listingi. Opisowo, wobec pinu: 24 programy mają ten sam wydruk w obu trybach, a trzy (`candlestick`, `rec205-offload`, `issue-multiple-read-form-one-file`) różnią się tylko kolejnością węzłów (#280). Dowody: [`examples/`](examples/).
+5. **Tryb dowodowy:** `./render.sh` w świeżym katalogu drukuje `AKSJOMATY: OK` (376 twierdzeń) i kończy się `DOWODY: OK`, bez ostrzeżeń i `sorry`. `test/proof_manifest.tsv`: 269 twierdzeń, 142 TEST, 127 poza zakresem, 0 niepokrytych; wiersze TEST wskazują 77 testów, wszystkie wśród 80 zaliczonych testów `ut_proofOracle`. Lean v4.37.0. Dowód: [`proofs/summary.txt`](proofs/summary.txt).
+6. **Dokumentacja:** `doc_drift_scalar_functions` `ZGODNY`, 21 funkcji w dwóch dokumentacjach. Dowód: [`docs/summary.txt`](docs/summary.txt).
+
+Przy przesunięciu pinu zostają dwie rzeczy z tego katalogu: powtórka kryterium 6 na rewizji książek z numerem 0.1.18 i odnowienie pliku akceptacji.
