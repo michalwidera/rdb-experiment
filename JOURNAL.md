@@ -4716,3 +4716,92 @@ Do wydania 0.1.17 silnik przy każdym rekordzie strumienia w pamięci otwierał,
 ## 2026-12-29 - R735 K18f: kotwica 360 Hz na silniku 0.1.18 (`6d2fabdd`) potwierdzona
 
 Powtórzenie R648 K18e na kandydacie wydania 0.1.18, `6d2fabdd43894f4a67e7e42e660a912016586b82` (retractordb #735), w `results_20261229_R735_K18f/`, gałąź `experiment/20261229_R735`, kryteria zapisane przed pomiarem. exactness/replay: 67 plików, zero różnic, listy sum bajt w bajt równe R648 K18e; round-trip `a2 == a`, `b2 == b` bez rekordu zastępczego (a2=19 996, b2=19 997). 360 Hz: 19 999 interwałów bez dziury, E1 mediana 265,9 µs, p99 424,7 µs, max 524,0 µs (18,9% budżetu slotu), queue-emission mediana 313,8 µs, p99 531,6 µs, p99,9 595,7 µs, max 686,8 µs (24,7%), wake_lag mediana 21,6 µs, max 68,7 µs. Mediana E1 jest o 69% niższa niż w R648 K18e. To jeden przebieg na każdej rewizji, więc różnicy nie przypisuję silnikowi. Bez powtórzeń i odstępstw; w trakcie pomiaru nikt nie odpytywał workera. Następny krok kampanii #735: K6c.
+
+## 2026-12-29T15:36:49+01:00 — results_20261229_R735_K6c / krok calibrate
+
+- wynik: sukces
+- commit kodu: `6d2fabdd43894f4a67e7e42e660a912016586b82`
+- K6c.0 kalibracja: przebiegow=240, rate per rodzina: W2=s12, W3=s24, W4=s1, W5=s12, W7=s12, W8=zrodlo, W9=s12; slotow per komorka (slot z silnika): W2_Q01=1440, W2_Q08=1440, W2_Q32=1440, W3_d1=2880, W3_d3=6000, W4_Q08=400, W4_Q32=400, W5_Q32=1440, W7_Q32=1440, W8_Q01=5760, W8_Q08=5760, W8_Q32=5760, W9_Q08=960, W9_Q32=960; komorki wykluczone: brak
+
+## 2026-12-29T15:40:22+01:00 — results_20261229_R735_K6c / krok tier-a
+
+- wynik: sukces
+- commit kodu: `6d2fabdd43894f4a67e7e42e660a912016586b82`
+- K6c.3 Tier A: 3450 kompilacji, scale=6, reps=15
+
+## 2026-12-29T16:01:55+01:00 — results_20261229_R735_K6c / ablation / study_1 (W2)
+
+- wynik: sukces
+- commit kodu: `6d2fabdd43894f4a67e7e42e660a912016586b82`
+- parametry: rodzina=W2, reps=15, scale=12, f_phi generatora=180 Hz
+- budzet slotow per komorka: W2_Q01=1440 slotow@180 Hz; W2_Q08=1440 slotow@180 Hz; W2_Q32=1440 slotow@180 Hz
+- komorki wykluczone przez kalibracje: brak
+- komorki wykluczone decyzja: brak
+- przebiegow: 180
+- dane: `results_20261229_R735_K6c/ablation/study_01_W2`
+
+## 2026-12-29T16:15:19+01:00 — results_20261229_R735_K6c / ablation / study_2 (W3)
+
+- wynik: sukces
+- commit kodu: `6d2fabdd43894f4a67e7e42e660a912016586b82`
+- parametry: rodzina=W3, reps=15, scale=24, f_phi generatora=360 Hz
+- budzet slotow per komorka: W3_d1=2880 slotow@360 Hz; W3_d3=6000 slotow@810 Hz
+- komorki wykluczone przez kalibracje: brak
+- komorki wykluczone decyzja: brak
+- przebiegow: 120
+- dane: `results_20261229_R735_K6c/ablation/study_02_W3`
+
+## 2026-12-29T16:58:42+01:00 — results_20261229_R735_K6c / ablation / study_3 (W4)
+
+- wynik: sukces
+- commit kodu: `6d2fabdd43894f4a67e7e42e660a912016586b82`
+- parametry: rodzina=W4, reps=15, scale=1, f_phi generatora=15 Hz
+- budzet slotow per komorka: W4_Q08=400 slotow@15 Hz; W4_Q32=400 slotow@15 Hz
+- komorki wykluczone przez kalibracje: brak
+- komorki wykluczone decyzja: brak
+- przebiegow: 120
+- dane: `results_20261229_R735_K6c/ablation/study_03_W4`
+
+## 2026-12-29T17:07:22+01:00 — results_20261229_R735_K6c / ablation / study_4 (W5)
+
+- wynik: sukces
+- commit kodu: `6d2fabdd43894f4a67e7e42e660a912016586b82`
+- parametry: rodzina=W5, reps=15, scale=12, f_phi generatora=180 Hz
+- budzet slotow per komorka: W5_Q32=1440 slotow@180 Hz
+- komorki wykluczone przez kalibracje: brak
+- komorki wykluczone decyzja: brak
+- przebiegow: 60
+- dane: `results_20261229_R735_K6c/ablation/study_04_W5`
+
+## 2026-12-29T17:15:59+01:00 — results_20261229_R735_K6c / ablation / study_5 (W7)
+
+- wynik: sukces
+- commit kodu: `6d2fabdd43894f4a67e7e42e660a912016586b82`
+- parametry: rodzina=W7, reps=15, scale=12, f_phi generatora=180 Hz
+- budzet slotow per komorka: W7_Q32=1440 slotow@180 Hz
+- komorki wykluczone przez kalibracje: brak
+- komorki wykluczone decyzja: brak
+- przebiegow: 60
+- dane: `results_20261229_R735_K6c/ablation/study_05_W7`
+
+## 2026-12-29T17:56:56+01:00 — results_20261229_R735_K6c / ablation / study_6 (W8)
+
+- wynik: sukces
+- commit kodu: `6d2fabdd43894f4a67e7e42e660a912016586b82`
+- parametry: rodzina=W8, reps=15, scale=6, f_phi generatora=90 Hz
+- budzet slotow per komorka: W8_Q01=5760 slotow@720 Hz; W8_Q08=5760 slotow@720 Hz; W8_Q32=5760 slotow@720 Hz
+- komorki wykluczone przez kalibracje: brak
+- komorki wykluczone decyzja: W8_Q32
+- przebiegow: 120
+- dane: `results_20261229_R735_K6c/ablation/study_06_W8`
+
+## 2026-12-29T18:16:27+01:00 — results_20261229_R735_K6c / ablation / study_7 (W9)
+
+- wynik: sukces
+- commit kodu: `6d2fabdd43894f4a67e7e42e660a912016586b82`
+- parametry: rodzina=W9, reps=15, scale=12, f_phi generatora=180 Hz
+- budzet slotow per komorka: W9_Q08=960 slotow@120 Hz; W9_Q32=960 slotow@120 Hz
+- komorki wykluczone przez kalibracje: brak
+- komorki wykluczone decyzja: brak
+- przebiegow: 120
+- dane: `results_20261229_R735_K6c/ablation/study_07_W9`
