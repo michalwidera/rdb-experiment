@@ -81,6 +81,8 @@ Automatyczne aktualizacje workera (`apt-daily.timer`, `apt-daily-upgrade.timer`)
 
 Pomiar prowadzi usługa systemd `m735.service`: restart workera, 60 s odczekania, część K6c, drugi restart, część H9, archiwum. PC i sieć nie są wtedy potrzebne, a na worker nikt się nie loguje.
 
+Archiwum przebiegów nie zawiera danych wejściowych części K6c (`a.txt`, `b.txt`, `wa.txt`, `wb.txt`, `rec205`, `bp_coef.txt` i `d_coef.txt`). Każdy przebieg komórki dostaje te same pliki: odtwarza je `generate.py` kampanii R735 K6c z `--scale 12`, a trzy ostatnie są w przykładach silnika. Redukcja ich nie czyta.
+
 ## Dowody aparatury przed pomiarem
 
 - `analyze.py selftest`: 9 z 9. Reguła rozpoznaje przypadki o znanej odpowiedzi i odmawia przy brakującym przebiegu, złym wariancie i różnym wyniku zapytania.

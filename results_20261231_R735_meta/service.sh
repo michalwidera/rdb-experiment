@@ -115,8 +115,11 @@ run() {
     exit 0
   fi
   part h9 "$HERE/run_h9_part.py" --out "$OUT/h9" --code-repo "$CODE_REPO"
-  # archiwum powstaje obok katalogu: tar, który pisze do pakowanego katalogu, kończy się kodem 1
-  tar -C "$OUT" --exclude='temp' --exclude='r735_meta_runs.*' --exclude='chain.log' -czf "$OUT.tar.gz" .
+  # Archiwum powstaje obok katalogu: tar, który pisze do pakowanego katalogu, kończy się kodem 1. Bez kopii
+  # danych wejściowych, bo te same pliki dostaje każdy przebieg części K6c, a z nimi archiwum miałoby ok. 101 MB.
+  tar -C "$OUT" --exclude='temp' --exclude='r735_meta_runs.*' --exclude='chain.log' \
+    --exclude='[ab].txt' --exclude='w[ab].txt' --exclude='rec205' --exclude='bp_coef.txt' --exclude='d_coef.txt' \
+    -czf "$OUT.tar.gz" .
   mv "$OUT.tar.gz" "$OUT/r735_meta_runs.tar.gz"
   (cd "$OUT" && sha256sum r735_meta_runs.tar.gz >r735_meta_runs.sha256)
   sync
