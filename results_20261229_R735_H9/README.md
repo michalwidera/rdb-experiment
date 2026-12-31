@@ -108,3 +108,90 @@ CODE_REPO=/home/michal/R735 OUT=/home/michal/scratch-R735/gates_rdb ./run_main_r
 ```
 
 Czas K26v3 na tym samym workerze: P8 48 h 34 min.
+
+## Wynik
+
+**Werdykt z 2026-12-31: H9 wsparta w klasie `Q = 8`, 3 rodziny z 3** (próg wymagał dwóch). Wydał go `verdict.py`, uruchomiony raz na komplecie danych, z kodem wyjścia 0. Bramki przeszły: 21 z 21 `PASS`, klasyfikacja `clean`.
+
+| Rodzina | Ablacja minimalna | Redukcja wobec ablacji | Redukcja wobec `FLINK_NATURAL` | Cena czasowa [95% CI] | K26v3 | R593 |
+|---|---|---:|---:|---|---|---|
+| F9-R2 | `NO_R2_CANON` | 50,000% | 87,500% | 0,9934 [0,9702; 1,0157] | 0,9170 [0,9150; 0,9274] | 0,9212 [0,9176; 0,9245] |
+| F9-R1 | `NO_R1_FACTOR` | 50,000% | 87,497% | 0,9402 [0,9363; 1,0108] | 0,9799 [0,9495; 0,9934] | 0,9921 [0,9897; 0,9945] |
+| F9-X | `NO_R1_NO_R2` | 58,333% | 84,374% | 0,9664 [0,9062; 0,9701] | 0,7399 [0,7207; 0,7437] | 0,7510 [0,7303; 0,7526] |
+
+Cena to iloraz mediany czasu slotu `DEFAULT` i ablacji; poniżej 1 oznacza zysk. Dwie ostatnie kolumny pokazują ceny z wcześniejszych kampanii na starszych silnikach; ich danych nie łączymy z tą kampanią.
+
+- **Redukcja bajtów jest taka sama jak w K26v3.** `matrix/mechanism.tsv` jest równy tamtemu bajt po bajcie.
+- **Zysk czasu przy `Q = 8` w większości zniknął.** W F9-R2 i F9-R1 przedział obejmuje 1, więc zysku nie wykazano. W F9-X cały przedział leży poniżej 1, ale cena wynosi 0,966, a nie 0,740.
+- **Strata przy `Q = 1` i `Q = 2` prawie zniknęła.** W F9-R1 cena wynosi 1,029 i 1,013 (w K26v3 1,630 i 1,299), a w F9-X 1,045 i 1,021 (1,477 i 1,296). Wszystkie cztery przedziały leżą powyżej 1, więc mała strata zostaje.
+- **Obliczenia w slocie są krótsze w każdej z 72 komórek.** Mediana to od 23% do 75% mediany z K26v3.
+
+`verdict.py` powtórzył dwie uwagi z K26v3 o chybionych przewidywaniach redukcji przy `Q = 1` (F9-R2: 100,000%, przewidywano 0,000%; F9-X: -0,011%, przewidywano -25,000%). Liczniki się nie zmieniły, więc uwagi są te same. Próg ich nie obejmuje.
+
+### Cena dla każdego Q, bez progu
+
+| Rodzina | Q=1 | Q=2 | Q=4 | Q=8 | Q=16 | Q=32 |
+|---|---|---|---|---|---|---|
+| F9-R2 | 0,996 [0,990; 1,003] | 1,005 [0,993; 1,016] | 0,985 [0,957; 1,004] | 0,993 [0,970; 1,016] | 0,998 [0,955; 1,053] | 1,054 [0,977; 1,059] |
+| F9-R1 | 1,029 [1,012; 1,037] | 1,013 [1,010; 1,018] | 1,021 [0,985; 1,071] | 0,940 [0,936; 1,011] | 0,995 [0,937; 1,023] | 0,996 [0,962; 1,004] |
+| F9-X | 1,045 [1,035; 1,050] | 1,021 [1,008; 1,026] | 0,974 [0,969; 0,997] | 0,966 [0,906; 0,970] | 0,934 [0,922; 1,001] | 0,936 [0,927; 0,994] |
+
+W trzech komórkach górna granica przekracza 1,05: F9-R2 przy `Q = 16` i `Q = 32` oraz F9-R1 przy `Q = 4`. Nie rozstrzygają one o H9, a różnice tej wielkości pojawiają się też między profilami o identycznym planie. W K26v3 od `Q = 4` wszystkie ceny punktowe leżały poniżej 1. Tu powyżej 1 są dwie: F9-R1 przy `Q = 4` i F9-R2 przy `Q = 32`.
+
+### Kontrole i wkład przepisań w F9-X, Q = 8
+
+- Kontrola pusta, czyli profil o planie identycznym z `DEFAULT`: F9-R2 1,001 [0,978; 1,022], F9-R1 0,999 [0,942; 1,057]. Druga kontrola pokazuje, że sam rozrzut pomiaru sięga tu 6%.
+- F9-X wobec obu przepisań wyłączonych: samo R2 0,984 [0,937; 1,017], samo R1 0,973 [0,917; 0,998], oba 0,966 [0,906; 0,970].
+
+### Skąd szersze przedziały niż w K26v3
+
+To analiza zrobiona po pomiarze, nie było jej w predeklaracji. Rozstęp median bloków (najwyższa minus najniższa) jest w mikrosekundach podobny jak w K26v3: przy `Q = 8` 40-45 µs, w K26v3 44-48 µs. Obliczenia w slocie są jednak krótsze, więc podobny rozstęp stanowi większą ich część.
+
+Przy `Q = 8` mediany bloków skupiają się na dwóch poziomach odległych o 5-8%, w każdym z 12 profili, także tam, gdzie plany są identyczne. Mediana z 20 bloków zależy więc od tego, ile bloków trafiło na który poziom. W F9-R1 na dolnym poziomie jest 12 z 20 bloków `DEFAULT` i 9 z 20 bloków `NO_R1_FACTOR`, a same poziomy obu profili są prawie równe (524 i 520 µs, 560 i 561 µs). Dlatego punktowe 0,940 w F9-R1 nie jest dowodem zysku. W F9-X `DEFAULT` jest szybszy na obu poziomach (535 wobec 567 µs i 576 wobec 596 µs). Przyczyny dwóch poziomów nie ustalono; miejsce przebiegu w bloku jej nie tłumaczy.
+
+### Fazy przy Q = 1
+
+W K26v3 R1 nie zmieniało średniego czasu slotu, ale przesuwało zapisy między slotami, przez co p99 malał z 251,8 do 207,5 µs (F9-R1, `Q = 1`; [analiza](../results_20261116_issue623_step1/README.md)). Na tym silniku przesunięcia nie widać: po odrzuceniu pierwszych 10% slotów `DEFAULT` ma średnią 64,5 µs i p99 109,8 µs, a `NO_R1_FACTOR` 63,9 i 107,2 µs. Komplet liczb: `matrix/secondary/phases.tsv`.
+
+### Jakość pomiaru
+
+- 1440 z 1440 przebiegów, 7 198 560 slotów, zero utraconych rekordów, bez `HALT` i `STOP-8`.
+- Największy udział p99 w slocie to 20,8% (F9-R1, `DEFAULT`, `Q = 32`, blok 16); w K26v3 było 34,5%, a próg STOP-8 to 80%.
+- W 171 slotach (151 przebiegów) obliczenia trwały dłużej niż najdłuższy slot rodziny, z tego w 24 slotach przy `Q = 8`. W K26v3 takich slotów było 184. Górna granica, liczona od najkrótszego slotu, to 218 slotów w 190 przebiegach. Najdłuższe obliczenia trwały 75,1 ms (w K26v3 987,1 ms).
+
+### Pliki odniesienia P6
+
+Przebiegi P6 na workerze dały 4274 pliki. Z 4604 plików archiwum R593 4264 są równe bajt w bajt. Brakuje 330 plików `.meta` strumieni w pamięci (retractordb #711), a 10 plików `.desc` ma inną nazwę i tę samą treść (retractordb #280). Innych różnic nie ma.
+
+### Przebieg i dowody
+
+| Element | Wartość |
+|---|---|
+| Wiązanie | `results/ANEKS-0_start.tsv`: silnik `6d2fabdd43894f4a67e7e42e660a912016586b82`, eksperyment `ff65032ca0ce9cc5d795a3fff7e642fd8c4c93de` |
+| P6 | worker, 2026-12-29 18:27-19:12, 84 z 84 komórek; `artifacts/R735/r735_gates_rdb.tar.gz`, SHA-256 `273398e2186992468fd6d6838e226d04d7b229abb640f4546795b83b62c87f38` |
+| P8 | worker, usługa `r735-p8.service`, po 480 przebiegów: F9-R2 2026-12-29 19:13:59 - 2026-12-30 11:23:43, F9-R1 2026-12-30 11:25:25 - 2026-12-31 03:35:52, F9-X 2026-12-31 03:37:36 - 19:48:13; oś czasu w `artifacts/R735/r735_control/` |
+| Odbiór | 2026-12-31 20:15, sumy archiwów równe po obu stronach (`artifacts/R735/archives/archive-index.tsv`) |
+| Werdykt | 2026-12-31 20:16, `run_verdict.sh`; wydruk `matrix/verdict.log`, analizy opisowe `matrix/secondary/` |
+
+Każda rodzina miała jedno podejście, a między rodzinami był zaplanowany restart workera. Nie było zatrzymań, wznowień ani odrzuconych przebiegów. Sesja prowadząca pomiar nie logowała się na workera od startu do odbioru, a jego łącze sieciowe nie zanikło w tym czasie ani razu (dziennik routera).
+
+Sam werdykt odtwarza się w świeżym klonie repozytorium z zapisanych tabel, w kilka sekund i bez silnika:
+
+```bash
+cd results_20261229_R735_H9
+./verdict.py --matrix matrix | diff - matrix/verdict.log
+```
+
+Całą procedurę od surowych archiwów (bramki, redukcja, werdykt, analizy opisowe) powtarza `run_verdict.sh`, w ok. minutę. Potrzebuje drzewa silnika z czterema binarkami `build/R735-*` o sumach z `results/ANEKS-0_start.tsv`, bo bramka korpusu porównuje te sumy; binarka zbudowana inaczej zatrzyma ją na tej bramce. Skrypt nie nadpisuje zapisanego wyniku, więc trzeba go najpierw odsunąć:
+
+```bash
+mv matrix /tmp/matrix-zapisana
+CODE_REPO=<drzewo silnika> ./run_verdict.sh /tmp/werdykt-R735      # katalog nie może istnieć albo musi być pusty
+diff -r matrix /tmp/matrix-zapisana
+```
+
+Obie drogi sprawdzono 2026-12-31 w świeżym klonie. Pierwsza daje wydruk bez różnic, a w drugiej różni się tylko ścieżka katalogu roboczego w `gates.log`.
+
+### Czego ta kampania nie rozstrzyga
+
+Ceny przy `Q = 1` i `Q = 2` oraz w F9-X zmieniły się wobec K26v3 w tym samym kierunku i o podobną wielkość jak w pomiarze orientacyjnym na x86-64 ([results_20261228_H9_meta_index](../results_20261228_H9_meta_index/)), gdzie jedyną różnicą był zapis `.meta` strumieni w pamięci. Sama kampania tej przyczyny nie dowodzi, bo między rewizjami zmieniło się więcej. Wynik nie pokazuje też, że współdzielenie przyspiesza obliczenia w F9-R2 i F9-R1. Pokazuje, że zmniejsza o połowę zapis materializacji i nie wydłuża slotu ponad przyjętą granicę.

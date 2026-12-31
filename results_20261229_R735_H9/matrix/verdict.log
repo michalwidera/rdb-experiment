@@ -1,0 +1,41 @@
+==============================================================================
+VERDICT K26 / H9 -- automatic, by the thresholds frozen in PREDEKLARACJA.md §7
+==============================================================================
+
+--- F9-R2 (minimal ablation: NO_R2_CANON) ---
+  primary metric @Q=8:
+    reduction vs ablation         50.000%   threshold 40%   OK
+    reduction vs FLINK_NATURAL    87.500%   threshold 40%   OK
+  time penalty DEFAULT/ablation: point 0.9934, 95% CI [0.9702, 1.0157], upper-bound threshold 1.05   OK
+  work (work_costly_evals, discriminating in this family): reduction vs FLINK_NATURAL 87.504%  [reported, not a threshold]
+  gates clean: yes   negative controls clean: yes   public results identical: yes
+    note: Q=1: redukcja wobec FLINK_NATURAL 100.000% wobec predeklarowanej 0.000%
+  FAMILY: SUPPORT
+
+--- F9-R1 (minimal ablation: NO_R1_FACTOR) ---
+  primary metric @Q=8:
+    reduction vs ablation         50.000%   threshold 40%   OK
+    reduction vs FLINK_NATURAL    87.497%   threshold 40%   OK
+  time penalty DEFAULT/ablation: point 0.9402, 95% CI [0.9363, 1.0108], upper-bound threshold 1.05   OK
+  work (work_hash_picks, discriminating in this family): reduction vs FLINK_NATURAL 87.508%  [reported, not a threshold]
+  gates clean: yes   negative controls clean: yes   public results identical: yes
+  FAMILY: SUPPORT
+
+--- F9-X (minimal ablation: NO_R1_NO_R2) ---
+  primary metric @Q=8:
+    reduction vs ablation         58.333%   threshold 40%   OK
+    reduction vs FLINK_NATURAL    84.374%   threshold 40%   OK
+  time penalty DEFAULT/ablation: point 0.9664, 95% CI [0.9062, 0.9701], upper-bound threshold 1.05   OK
+  work (work_costly_evals, discriminating in this family): reduction vs FLINK_NATURAL 87.511%  [reported, not a threshold]
+  gates clean: yes   negative controls clean: yes   public results identical: yes
+    note: Q=1: redukcja wobec FLINK_NATURAL -0.011% wobec predeklarowanej -25.000%
+  FAMILY: SUPPORT
+
+==============================================================================
+Families supporting H9: 3/3 (F9-R2, F9-R1, F9-X)
+Rule: support at a minimum of 2/3
+
+VERDICT: H9 SUPPORTED in the class Q=8.
+The conclusion concerns the AUTOMATION of materialization sharing, not
+general speed. The claims 'RetractorDB is faster than Flink', 'it always
+uses less memory' and 'Flink cannot share' remain UNWARRANTED (§10).

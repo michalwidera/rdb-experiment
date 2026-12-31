@@ -1,0 +1,13 @@
+key	value
+runs	1440
+slot_rows	7198560
+lost_records	0
+worst_p99_share_percent	20.787
+worst_p99_cell	F9-R1/DEFAULT/32/16
+over_longest_slots	171
+over_longest_runs	151
+over_longest_q8_slots	24
+over_longest_q8_runs	21
+over_shortest_slots	218
+over_shortest_runs	190
+longest_compute_ns	75077287

@@ -35,6 +35,15 @@ __pycache__/
 !artifacts/R593/k6c_raw/results_20261103_R593_K6c_study_05_W7_raw.tar.gz
 !artifacts/R593/k6c_raw/results_20261103_R593_K6c_study_07_W9_raw.tar.gz
 
+# Decyzja 2026-12-29 (kampania R735, retractordb #735): szesc archiwow K6c ponizej limitu wchodzi do
+# repozytorium, jak przy R593. W8 (162 MB) zostaje poza git; jego suma jest w artifacts/R735/k6c_raw/raw.sha256.
+!artifacts/R735/k6c_raw/results_20261229_R735_K6c_study_01_W2_raw.tar.gz
+!artifacts/R735/k6c_raw/results_20261229_R735_K6c_study_02_W3_raw.tar.gz
+!artifacts/R735/k6c_raw/results_20261229_R735_K6c_study_03_W4_raw.tar.gz
+!artifacts/R735/k6c_raw/results_20261229_R735_K6c_study_04_W5_raw.tar.gz
+!artifacts/R735/k6c_raw/results_20261229_R735_K6c_study_05_W7_raw.tar.gz
+!artifacts/R735/k6c_raw/results_20261229_R735_K6c_study_07_W9_raw.tar.gz
+
 # Katalogi robocze przebiegow K24: kampania i bramka odwzorowania zapisuja tam
 # query.rql, dane zrodlowe i artefakty binarne kazdego planu. To jest scratch
 # odtwarzalny z ziarna, nie artefakt badania — indeks SHA-256 obejmuje wylacznie
