@@ -1,0 +1,14 @@
+key	value
+engine_sha	9732a1c769f3e3c559930411af033ddc638df623
+kernel	6.8.0-2049-raspi-realtime
+kernel_build	#50-Ubuntu SMP PREEMPT_RT Mon Jun 29 16:03:02 UTC 2026
+cpu_pinning	isolcpus=3 nohz_full=3 rcu_nocbs=3
+arch	aarch64
+model	Raspberry Pi 400 Rev 1.0
+os	Ubuntu 24.04.4 LTS
+gcc	gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.2) 14.2.0
+boost	1.92.0
+python	Python 3.12.3
+home_filesystem	/dev/mmcblk0p2 ext4
+apt_timers	disabled disabled
+mem_total_mb	3784
