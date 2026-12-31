@@ -1,0 +1,11 @@
+part	cell	role	treatment	ablation	slots	stream	stream_hz	old	new	tolerance
+h9	F9-R1_Q1	decisive	DEFAULT	NO_R1_FACTOR	6000	-	-	results_20260814_K26v3	results_20261229_R735_H9	0.08
+h9	F9-X_Q1	decisive	DEFAULT	NO_R1_NO_R2	6000	-	-	results_20260814_K26v3	results_20261229_R735_H9	0.08
+h9	F9-X_Q8	decisive	DEFAULT	NO_R1_NO_R2	6000	-	-	results_20260814_K26v3	results_20261229_R735_H9	0.08
+h9	F9-R1_Q8	descriptive	DEFAULT	NO_R1_FACTOR	6000	-	-	results_20260814_K26v3	results_20261229_R735_H9	0.08
+h9	F9-R2_Q8	descriptive	DEFAULT	NO_R2_CANON	3000	-	-	results_20260814_K26v3	results_20261229_R735_H9	0.08
+k6c	W2_Q08	decisive	DEFAULT	NO_R1_NO_R2	1440	w2_out_000	180	results_20260730_K6c	results_20261229_R735_K6c	0.03
+k6c	W3_d1	decisive	DEFAULT	NO_R1_NO_R2	1440	w3_out_000	180	results_20260730_K6c	results_20261229_R735_K6c	0.03
+k6c	W3_d3	decisive	DEFAULT	NO_R1_NO_R2	3240	w3_out_000	405	results_20260730_K6c	results_20261229_R735_K6c	0.03
+k6c	W9_Q08	decisive	DEFAULT	NO_R1_NO_R2	960	w9_out_000	120	results_20260730_K6c	results_20261229_R735_K6c	0.03
+k6c	W8_Q08	descriptive	DEFAULT	NO_R1_NO_R2	5760	mon_000	720	results_20260730_K6c	results_20261229_R735_K6c	0.03

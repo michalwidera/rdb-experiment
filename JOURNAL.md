@@ -4819,3 +4819,7 @@ Mediana czasu obliczeń w slocie spadła w każdej z 72 komórek, do 23-75% medi
 Obserwacja po pomiarze, nieprzewidziana w predeklaracji: przy `Q = 8` mediany bloków leżą na dwóch poziomach odległych o 5-8%, także w profilach o identycznym planie. Zysku w F9-R2 i F9-R1 nie da się więc odróżnić od rozrzutu kontroli; punktowe 0,940 w F9-R1 nie jest dowodem zysku. Przyczyny dwóch poziomów nie ustalono.
 
 Do poprawienia tam, gdzie cytowany jest K26v3: ceny przy `Q = 8`, zdanie o cenach poniżej 1 od `Q = 4`, koszt przy `Q = 1` i `Q = 2` oraz opis przesunięcia faz (na tym silniku go nie widać).
+
+## 2026-12-31 - R735 meta: predeklaracja pomiaru przyczyny zmiany cen H9 i K6c
+
+Pytanie: czy różnicę cen między K26v3 i K6c a kampaniami R735 powoduje zapis `.meta` strumieni w pamięci, usunięty w retractordb #711. Jedna rewizja silnika, `9732a1c769f3e3c559930411af033ddc638df623`, w dwóch wariantach przełącznika i czterech profilach, pi400: 300 przebiegów komórek K6c i 200 przebiegów komórek H9, katalog `results_20261231_R735_meta/`, gałąź `experiment/20261229_R735`. Kryteria, zasady użycia wyniku i czułość reguły są zapisane przed pierwszym przebiegiem.
