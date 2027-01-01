@@ -4831,3 +4831,11 @@ Pomiar ruszył restartem workera 2027-01-01 o 00:10:37, na commicie `4bd63fb8858
 Po predeklaracji, a przed startem, zmieniło się tylko pakowanie wyników: archiwum pomija kopie danych wejściowych części K6c (`3988033b055a3a8e0742021f249079d313004b2c`), bo z nimi miałoby ok. 101 MB. Sumy ośmiu wariantów i klienta oraz środowisko workera zapisują `ANEKS-1_binaria.tsv` i `ANEKS-2_srodowisko.tsv`.
 
 Zapowiedziana próba na workerze, po jednym bloku każdej części na binarkach pomiaru, trwała od 00:05 do 00:10 i przeszła. W każdym z 20 ramion wynik zapytania był ten sam w obu wariantach; `FILE` zostawiał od 1 do 14 plików `.meta` strumieni w pamięci, a `RAM` żadnego. Czasów nie pokazano, a wynik próby skasowano.
+
+## 2027-01-01 - R735 meta: zapis `.meta` potwierdzony jako przyczyna zmiany cen H9 i K6c
+
+Werdykt wydany raz, 2027-01-01 o 08:00:59, według kryteriów z predeklaracji: **przyczyna potwierdzona w części H9 i w części K6c**, we wszystkich siedmiu komórkach rozstrzygających. 500 z 500 przebiegów, bez zatrzymań i wznowień, zero utraconych rekordów w części H9. Na jednej rewizji silnika (`9732a1c769f3e3c559930411af033ddc638df623`) zapis do pliku przywraca ceny bliskie wcześniejszym kampaniom, a bez niego ceny są takie jak w R735: F9-R1 przy `Q = 1` 1,629 i 1,028, F9-X przy `Q = 1` 1,523 i 1,032, F9-X przy `Q = 8` 0,747 i 0,964, W3_d3 1,130 i 1,008, W9_Q08 0,907 i 0,989. Pełna tabela i dowody: `results_20261231_R735_meta/README.md`.
+
+Granice wyniku. Zapis tłumaczy zmianę cen, ale nie całe skrócenie slotu: także z zapisem mediany są o 22-28% krótsze niż w K26v3 i o 31-57% krótsze niż w K6c, z innych powodów, których pomiar nie rozdziela. W F9-R1 przy `Q = 8` wpływu zapisu na cenę nie widać. Dwa poziomy median przy `Q = 8` występują z zapisem i bez niego, więc to nie on je powoduje. Obserwacja po pomiarze: strata w medianie przy `Q = 1` oraz w W2 i W3 to przesunięcie zapisów do najczęstszego slotu, bo średni czas slotu prawie się nie zmienia (ilorazy średnich od 0,981 do 1,005).
+
+Tekst predeklaracji nie mówił wprost, że reguła STOP-8 dotyczy tylko części H9; w części K6c przekracza ją komórka opisowa W8_Q08 z zapisem do pliku. README pomiaru opisuje to w sekcji „Jakość pomiaru”.

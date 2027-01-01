@@ -2,9 +2,11 @@
 
 Predeklaracja z 2026-12-31, zapisana i wypchnięta przed pierwszym przebiegiem pomiaru. Pomiar należy do retractordb #735.
 
+**Wynik z 2027-01-01: przyczyna potwierdzona w obu częściach.** Opis i dowody: sekcja [Wynik](#wynik).
+
 ## Pytanie
 
-Do wersji 0.1.17 silnik prowadził dla każdego strumienia w pamięci indeks `NULL` w pliku `.meta`: przy każdym rekordzie otwierał plik, dopisywał wpis i zamykał. Od 0.1.18 ten indeks jest tylko w pamięci (retractordb #711). Kampanie [R735 H9](../results_20261229_R735_H9/) i [R735 K6c](../results_20261229_R735_K6c/) dały na 0.1.18 inne ceny niż wcześniejsze [K26v3](../results_20260814_K26v3/) i [K6c](../results_20260730_K6c/), ale między rewizjami silnika zmieniło się więcej niż ten zapis, więc same kampanie nie wskazują przyczyny. Ten pomiar przełącza tylko zapis: ta sama rewizja, ten sam katalog budowy, ta sama maszyna i te same bloki.
+Do wersji 0.1.17 silnik prowadził dla każdego strumienia w pamięci indeks `NULL` w pliku `.meta`: przy każdym rekordzie otwierał plik, zapisywał w nim wpis i go zamykał. Od 0.1.18 ten indeks jest tylko w pamięci (retractordb #711). Kampanie [R735 H9](../results_20261229_R735_H9/) i [R735 K6c](../results_20261229_R735_K6c/) dały na 0.1.18 inne ceny niż wcześniejsze [K26v3](../results_20260814_K26v3/) i [K6c](../results_20260730_K6c/), ale między rewizjami silnika zmieniło się więcej niż ten zapis, więc same kampanie nie wskazują przyczyny. Ten pomiar przełącza tylko zapis: ta sama rewizja, ten sam katalog budowy, ta sama maszyna i te same bloki.
 
 Cena to iloraz mediany czasu obliczeń w slocie z przepisaniami R1 i R2 (`DEFAULT`, w K6c `ALGSTRUCT`) i w ablacji bez nich. Poniżej 1 oznacza zysk, powyżej 1 stratę.
 
@@ -110,3 +112,91 @@ git clone ~/R735 ~/M735 && git -C ~/M735 checkout --detach 9732a1c769f3e3c559930
 # PC, po zakończeniu: r735_meta_runs.tar.gz z workera, rozpakowane poza repozytorium
 ./analyze.py reduce --raw <katalog> && ./analyze.py verdict
 ```
+
+## Wynik
+
+**Werdykt z 2027-01-01: przyczyna potwierdzona w obu częściach.** Różnicę cen między kampaniami K26v3 i K6c a kampaniami R735 powoduje zapis `.meta` strumieni w pamięci. Każda z siedmiu komórek rozstrzygających spełnia wszystkie trzy warunki. Werdykt wydał `analyze.py verdict`, uruchomiony raz na komplecie 500 przebiegów. Wydruk jest w [verdict.log](verdict.log), a liczby w [prices.tsv](prices.tsv).
+
+| Komórka | Wcześniejsza kampania | Cena `FILE` [95% CI] | R735 | Cena `RAM` [95% CI] | D [95% CI] | S | Wynik |
+|---|---:|---|---:|---|---|---:|---|
+| F9-R1, `Q = 1` | 1,630 | 1,629 [1,624; 1,637] | 1,029 | 1,028 [1,021; 1,035] | 1,584 [1,572; 1,598] | 1,00 | potwierdzona |
+| F9-X, `Q = 1` | 1,477 | 1,523 [1,518; 1,525] | 1,045 | 1,032 [1,029; 1,046] | 1,476 [1,455; 1,479] | 1,12 | potwierdzona |
+| F9-X, `Q = 8` | 0,740 | 0,747 [0,729; 0,749] | 0,966 | 0,964 [0,938; 0,984] | 0,775 [0,753; 0,782] | 0,95 | potwierdzona |
+| W2_Q08 | 1,061 | 1,069 [1,055; 1,075] | 1,003 | 1,003 [1,000; 1,008] | 1,066 [1,052; 1,073] | 1,15 | potwierdzona |
+| W3_d1 | 1,056 | 1,076 [1,072; 1,084] | 1,002 | 1,006 [1,003; 1,009] | 1,070 [1,066; 1,079] | 1,29 | potwierdzona |
+| W3_d3 | 1,103 | 1,130 [1,130; 1,132] | 1,006 | 1,008 [1,007; 1,011] | 1,121 [1,119; 1,123] | 1,23 | potwierdzona |
+| W9_Q08 | 0,913 | 0,907 [0,872; 0,913] | 0,980 | 0,989 [0,978; 1,005] | 0,918 [0,880; 0,929] | 1,22 | potwierdzona |
+| F9-R1, `Q = 8` | 0,980 | 0,996 [0,940; 0,999] | 0,940 | 0,973 [0,945; 1,002] | 1,024 [0,943; 1,055] | 0,57 | opis |
+| F9-R2, `Q = 8` | 0,917 | 0,923 [0,921; 0,925] | 0,993 | 0,996 [0,994; 0,999] | 0,927 [0,924; 0,929] | 0,95 | opis |
+| W8_Q08 | 0,990 | 1,080 [1,076; 1,092] | 1,006 | 1,008 [1,003; 1,013] | 1,072 [1,063; 1,086] | -4,28 | opis |
+
+- **Przełącznik odtwarza obie kampanie.** W komórkach rozstrzygających cena `FILE` różni się od wcześniejszej kampanii najwyżej o 3,1%, a cena `RAM` od R735 najwyżej o 1,3%.
+- **S wynosi w nich od 0,95 do 1,29**, czyli sam przełącznik daje niemal całą zmianę między kampaniami albo nieco więcej. Próg 1,5 z zasady 2 nie jest przekroczony. Najprostsze wyjaśnienie wartości powyżej 1: slot jest dziś krótszy niż w tamtych kampaniach, więc ten sam zapis waży w nim więcej.
+
+### Co wolno z tego wnioskować
+
+Zapis `.meta` wolno nazwać przyczyną różnicy cen w obu częściach (zasada 2), z dwoma ograniczeniami:
+
+- **Zapis nie odpowiada za całe skrócenie slotu.** Sam przełącznik daje tylko jego część, opisaną niżej.
+- **Ceny `FILE` nie są wynikiem H9 ani K6c** (zasada 3). Wynikami dla 0.1.18 pozostają R735 H9 i R735 K6c.
+
+### Komórki opisowe
+
+- **F9-R2, `Q = 8`** zachowuje się jak komórki rozstrzygające.
+- **F9-R1, `Q = 8`:** wpływu przełącznika na cenę nie widać, bo przedział D obejmuje 1. Cena `RAM` wynosi 0,973 [0,945; 1,002], a w R735 było 0,940. Punktowe 0,940 nie jest więc dowodem zysku, tak jak napisano w README tamtej kampanii.
+- **W8_Q08:** cena `FILE` jest taka jak w powtórce R593 (1,078), a nie jak w K6c (0,990). Dlatego S jest ujemne i nic tu nie znaczy.
+
+### Koszt zapisu i długość slotu
+
+Opis zapowiedziany w predeklaracji, liczby w [levels.tsv](levels.tsv). Jeden zapis kosztował średnio 44-50 µs w części H9 i 34-46 µs w części K6c.
+
+Mediany `FILE` są o 22-28% krótsze niż w K26v3 i o 31-57% krótsze niż w K6c, choć zapis jest włączony. To skutek innych zmian między rewizjami, których ten pomiar nie rozdziela. W komórkach rozstrzygających oba ramiona skróciły się przez nie podobnie (różnica do 2,4 punktu procentowego), dlatego cena prawie się od nich nie zmieniła. Na sam przełącznik przypada od 4% do 72% skrócenia mediany w części H9 i najwyżej 22% w części K6c.
+
+### Obserwacje po pomiarze
+
+Nie było ich w predeklaracji i nie zmieniają werdyktu.
+
+**Strata w medianie to przesunięcie zapisów między slotami, a nie dodatkowa praca.** W pięciu komórkach z tabeli niżej oba plany robią tyle samo zapisów na slot (różnica do 0,2%). Po R1 trafiają one jednak do najczęstszego slotu, a to na niego przypada mediana. Średni czas slotu prawie się nie zmienia (kolumna `compute_trimmed_mean_ns` w [runs.tsv](runs.tsv), mediana z bloków):
+
+| Komórka, wariant `FILE` | Cena, czyli iloraz median | Iloraz średnich |
+|---|---:|---:|
+| F9-R1, `Q = 1` | 1,629 | 0,987 |
+| F9-X, `Q = 1` | 1,523 | 1,001 |
+| W2_Q08 | 1,069 | 0,981 |
+| W3_d1 | 1,076 | 0,987 |
+| W3_d3 | 1,130 | 1,005 |
+
+**Zapis `.meta` nie jest przyczyną dwóch poziomów median**, które przy `Q = 8` opisała kampania R735 H9. W F9-R1 widać je z zapisem i bez niego: mediany bloków `DEFAULT` skupiają się przy 579 i 616 µs w `FILE` oraz przy 530 i 570 µs w `RAM`. W F9-R2 wszystkie bloki leżą na jednym poziomie, z rozstępem do 0,9%. Przyczyna pozostaje nieustalona.
+
+### Jakość pomiaru
+
+- 500 z 500 przebiegów, bez zatrzymań, wznowień i odrzuceń. `FILE` zostawiał w każdym przebiegu od 1 do 14 plików `.meta` strumieni w pamięci, `RAM` ani jednego. Wynik zapytania jest ten sam w obu wariantach każdej komórki i profilu.
+- Część H9: 1 079 800 slotów, zero utraconych rekordów. Największe p99 to 10,4% slotu (F9-X, `Q = 8`, `NO_R1_NO_R2`, `FILE`). W 42 slotach obliczenia trwały dłużej niż najkrótszy slot rodziny, najdłużej 60,5 ms.
+- **STOP-8 a część K6c.** Tekst kryteriów nie mówi wprost, której części dotyczy ta reguła. Pochodzi z H9 i tylko tam sprawdzał ją skrypt (`run_h9_part.py`); aparatura K6c jej nie ma. Stosowana także do części K6c, zatrzymałaby ją na komórce opisowej W8_Q08: w wariancie `FILE` 29 z 30 przebiegów ma p99 powyżej 80% slotu, najwyżej 84,6%. Werdykt od tego nie zależy, bo w komórkach rozstrzygających tej części p99 sięga najwyżej 35,1% slotu (W3_d3).
+- Temperatura procesora od 32 do 38°C, `throttled=0x0` przed każdą częścią i po niej.
+
+### Przebieg i dowody
+
+| Element | Wartość |
+|---|---|
+| Rewizje | eksperyment `4bd63fb88588389e34758025ddf33f20246a924d`, silnik `9732a1c769f3e3c559930411af033ddc638df623`; sumy programów w [ANEKS-1](ANEKS-1_binaria.tsv), środowisko w [ANEKS-2](ANEKS-2_srodowisko.tsv) |
+| Część K6c | 2027-01-01 00:12:22 - 00:48:53, 300 przebiegów |
+| Część H9 | 2027-01-01 00:50:37 - 07:31:09, 200 przebiegów, po zaplanowanym restarcie workera |
+| Odbiór | 2027-01-01 08:00, `artifacts/R735/meta/`: surowe przebiegi `r735_meta_runs.tar.gz` (SHA-256 `6eb32de6d09235273a4ac4033ee6aab38abdba20ca21b3dc5a5bc06642bb8527`), oś czasu `chain.log`, logi budowy `r735_meta_build_logs.tar.gz` |
+| Werdykt | 2027-01-01 08:00:59 |
+
+Od restartu o 00:10 do odbioru nikt nie logował się na workera: jego dziennik `sshd` nie ma żadnego wpisu między 00:10:36 a 08:00:39. Łącze zanikło tylko raz, na czas zaplanowanego restartu między częściami (dziennik routera). Automatyczne aktualizacje są znów włączone od 2027-01-01 08:07.
+
+Redukcję i werdykt powtarza się bez silnika, w kilka sekund (sprawdzone 2027-01-01 w świeżym klonie):
+
+```bash
+mkdir /tmp/m735 && tar -xzf artifacts/R735/meta/r735_meta_runs.tar.gz -C /tmp/m735
+cd results_20261231_R735_meta
+./analyze.py reduce --raw /tmp/m735
+./analyze.py verdict | diff - verdict.log
+git diff --exit-code .      # runs.tsv, prices.tsv i levels.tsv wychodzą takie same
+```
+
+### Poprawka opisu po pomiarze
+
+Sekcja „Pytanie” mówiła, że silnik przy każdym rekordzie „dopisywał wpis” do `.meta`. Nowy wpis dopisywał tylko przy zmianie układu `NULL`, a poza tym nadpisywał ostatni (`src/rdb/lib/metaData.cc:113-129` i `src/rdb/lib/metaIndexStore.cc:132-164` w `9732a1c769f3e3c559930411af033ddc638df623`). Zdanie jest poprawione. Kryteriów, zakresu ani skryptów to nie zmienia.

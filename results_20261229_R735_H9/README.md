@@ -195,3 +195,5 @@ Obie drogi sprawdzono 2026-12-31 w świeżym klonie. Pierwsza daje wydruk bez r�
 ### Czego ta kampania nie rozstrzyga
 
 Ceny przy `Q = 1` i `Q = 2` oraz w F9-X zmieniły się wobec K26v3 w tym samym kierunku i o podobną wielkość jak w pomiarze orientacyjnym na x86-64 ([results_20261228_H9_meta_index](../results_20261228_H9_meta_index/)), gdzie jedyną różnicą był zapis `.meta` strumieni w pamięci. Sama kampania tej przyczyny nie dowodzi, bo między rewizjami zmieniło się więcej. Wynik nie pokazuje też, że współdzielenie przyspiesza obliczenia w F9-R2 i F9-R1. Pokazuje, że zmniejsza o połowę zapis materializacji i nie wydłuża slotu ponad przyjętą granicę.
+
+**Dopisek z 2027-01-01:** przyczynę rozstrzygnął osobny pomiar na pi400, [results_20261231_R735_meta](../results_20261231_R735_meta/). Zapis `.meta` odpowiada za zmianę cen w F9-R1 przy `Q = 1` i w F9-X przy `Q = 1` i `Q = 8`. Dwa poziomy median występują z nim i bez niego.

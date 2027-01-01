@@ -34,7 +34,7 @@ werdyktu (`*_p9/matrix/`) zostają, bo są małe i to one karmią `verdict.py`.
 | `K26v2/` | K26v2, `results_20260810_K26v2/` | **BRAK WERDYKTU** | archiwa pełnej macierzy 1440/1440, bramki, kalibracja, dowody STOP-8, wejścia werdyktu |
 | `K26v3/` | K26v3, `results_20260814_K26v3/` | **H9 WSPARTA, `Q=8`, 3/3** | archiwa P8, bramki P6, kalibracja P7, `k26v3_control/`, wejścia werdyktu |
 | `R593/` | powtórka kontrolna #593 na `dfcc42d2`, `results_20261103_R593_H9/` i `results_20261103_R593_K6c/` | H9 `Q=8` **POTWIERDZONA 3/3** (`R593_H9.md`); K6c A=0, B=12, C=1 | archiwa P8 H9 (`archives/`), bramki P6 (`r593_gates_rdb.tar.gz`), oś czasu P8 (`r593_control/`), logi workera z budowy profili, P6 i badań K6c (`r593_worker_logs.tar.gz`), wydruk analizy (`r593_analyze.log`); `k18_build/` = log i kod wyjścia budowy binarki Release-Probe pomiaru R593 K18 na workerze (`results_20261104_R593_K18/`); `k6c_raw/` = surowe `raw.tar.gz` siedmiu badań K6c i ich sumy `raw.sha256`; sześć w git (wyjątki w `.gitignore`, decyzja 2026-11-04), W8 (162 MB) **poza git**, tylko na hoście |
-| `R735/` | silnik wydania 0.1.18 (`6d2fabdd`, retractordb #735): `results_20261229_R735_H9/`, `results_20261229_R735_K6c/`, `results_20261229_R735_K18f/` | H9 `Q=8` **WSPARTA 3/3**; K6c A=0, B=13, C=0; 360 Hz potwierdzone | archiwa P8 H9 z pełnej macierzy (`archives/`), bramki P6 (`r735_gates_rdb.tar.gz`), oś czasu P8 (`r735_control/`), logi workera (`r735_worker_logs.tar.gz`); `k6c_raw/` = surowe `raw.tar.gz` siedmiu badań K6c i ich sumy `raw.sha256`; sześć w git (wyjątki w `.gitignore`, decyzja 2026-12-29), W8 (162 MB) **poza git**, tylko na hoście |
+| `R735/` | silnik wydania 0.1.18 (`6d2fabdd`, retractordb #735): `results_20261229_R735_H9/`, `results_20261229_R735_K6c/`, `results_20261229_R735_K18f/`; pomiar przyczyny zmiany cen na `9732a1c7`: `results_20261231_R735_meta/` | H9 `Q=8` **WSPARTA 3/3**; K6c A=0, B=13, C=0; 360 Hz potwierdzone; zapis `.meta` jako przyczyna zmiany cen **POTWIERDZONY** | archiwa P8 H9 z pełnej macierzy (`archives/`), bramki P6 (`r735_gates_rdb.tar.gz`), oś czasu P8 (`r735_control/`), logi workera (`r735_worker_logs.tar.gz`); `k6c_raw/` = surowe `raw.tar.gz` siedmiu badań K6c i ich sumy `raw.sha256`; sześć w git (wyjątki w `.gitignore`, decyzja 2026-12-29), W8 (162 MB) **poza git**, tylko na hoście; `meta/` = surowe przebiegi pomiaru przyczyny (`r735_meta_runs.tar.gz`), oś czasu i logi budowy |
 | `NIEREJESTROWANE/` | — | — | `k26v2_explore` — patrz niżej |
 
 ## Czego nie wolno
@@ -53,7 +53,7 @@ werdyktu (`*_p9/matrix/`) zostają, bo są małe i to one karmią `verdict.py`.
 ## Kontrola spójności
 
 ```bash
-cd artifacts && sha256sum -c MANIFEST.sha256        # 190 pozycji
+cd artifacts && sha256sum -c MANIFEST.sha256        # 194 pozycje
 
 # archiwa K26v3 dodatkowo wobec indeksu kampanii w git:
 cd K26v3/k26v3_archives && sha256sum -c <(awk 'NR>1 {print $2"  "$1}' \

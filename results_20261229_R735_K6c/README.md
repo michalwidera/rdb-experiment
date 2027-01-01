@@ -179,6 +179,8 @@ Mnożnik tempa: W2, W5, W7 i W9 - 12, W3 - 24, W4 - 1. W3 i W7 dostały tempo dw
 
 Kampania nie wskazuje przyczyny różnicy wobec K6c i R593, bo między rewizjami zmieniło się więcej niż zapis `.meta`, a W3 i W7 miały też inne tempo. W czterech komórkach widać, gdzie różnica powstaje: w `W2_Q08`, `W3_d1`, `W3_d3` i `W8_Q08` mediana `STRUCT` jest taka jak w R593 (do 4 µs), a mediana `ALGSTRUCT` jest niższa o 26-41 µs. `W2_Q08` i `W8_Q08` biegły przy tym w niezmienionym tempie. Pasuje to do hipotezy, że wcześniejszą stratę dawał zapis `.meta` strumieni w pamięci, usunięty w #711. Rozstrzygnęłoby to porównanie dwóch budów tej samej rewizji na planach K6c, takie jak w `results_20261228_H9_meta_index/` dla H9. Dla K6c nikt go nie wykonał.
 
+**Dopisek z 2027-01-01:** to porównanie zrobił na pi400 pomiar [results_20261231_R735_meta](../results_20261231_R735_meta/). W `W2_Q08`, `W3_d1`, `W3_d3` i `W9_Q08` przyczyną różnicy jest zapis `.meta`. W `W8_Q08` zapis odtwarza iloraz z R593, a nie z K6c.
+
 ### Przebieg
 
 Usługa wystartowała o 14:54:09 i skończyła o 18:16:33. Każdy z dziewięciu kroków wystartował dokładnie raz; między krokami worker się restartował (`results/chain.log`). Nie było zatrzymań, wznowień ani odrzuconych przebiegów. Od startu do zebrania wyników o 18:20:58 sesja prowadząca pomiar nie logowała się na workera, a postęp czytała z GitHuba. Wiersz `date: write error: Broken pipe` w `chain.log` pochodzi z zatrzymania próbnika metryk po ostatnim przebiegu W8.
