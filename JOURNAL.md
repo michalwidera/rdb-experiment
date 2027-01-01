@@ -768,7 +768,8 @@ Do REQUIREMENTS.md dopisany plan dwóch kampanii domykających sekcje
 
 > **_NOTE:_** Artefakty: [results_20260717/baseline-numpy/](results_20260717/baseline-numpy/)
 > (results.md, probe_slot.csv, metrics.csv, state_before/after.md,
-> logi obu trybów).
+> logi obu trybów). Przebiegi 1 i 3, zastąpione powtórzeniem, są od 2027-01-01 w
+> [results_20260717_przebiegi_zastapione/](results_20260717_przebiegi_zastapione/).
 
 Przygotowanie: worker zastany na branchu 20260716 z **wyzerowanym**
 JOURNAL.md w working tree (0 bajtów, niezacommitowane; przyczyna
@@ -890,7 +891,8 @@ slotowa, izolacja rdzenia) będą rozstrzygane dopiero na tym etapie.
 > **_NOTE:_** Artefakty: [results_20260717/baseline-flink/](results_20260717/baseline-flink/)
 > (`results_pantompkins.md`, `probe_flink.csv`, `PanTompkinsFlinkJob.java`,
 > `metrics.csv`, migawki stanu); skrypty: `worker/run_flink_pantompkins.sh`
-> (commit 4dd891d), poprawka bufora `a6a601c`.
+> (commit 4dd891d), poprawka bufora `a6a601c`. Przebieg sprzed tej poprawki jest od 2027-01-01 w
+> [results_20260717_przebiegi_zastapione/](results_20260717_przebiegi_zastapione/).
 
 **Implementacja** (`config/PanTompkinsFlinkJob.java`): DataStream API,
 łańcuch operatorów BandPass→Derivative→SquareMwi→Threshold→ProbeSink
@@ -1207,6 +1209,9 @@ z brancha eksperymentu); pełny zestaw testów na masterze: 153/153.
 
 ### Przebieg 1 kampanii: A=OK, B=fałszywy FAIL (błąd weryfikatora,
 ### nie silnika) — incydent metodyczny odnotowany zgodnie z regułą
+
+> **_NOTE:_** Artefakty tego przebiegu są od 2027-01-01 w
+> [results_20260717_przebiegi_zastapione/](results_20260717_przebiegi_zastapione/).
 
 Badanie A (replay) na workerze: **OK** — wszystkie pliki danych,
 `.desc` i `.shadow` obu przebiegów identyczne; `.meta` identyczne po
@@ -4839,3 +4844,13 @@ Werdykt wydany raz, 2027-01-01 o 08:00:59, według kryteriów z predeklaracji: *
 Granice wyniku. Zapis tłumaczy zmianę cen, ale nie całe skrócenie slotu: także z zapisem mediany są o 22-28% krótsze niż w K26v3 i o 31-57% krótsze niż w K6c, z innych powodów, których pomiar nie rozdziela. W F9-R1 przy `Q = 8` wpływu zapisu na cenę nie widać. Dwa poziomy median przy `Q = 8` występują z zapisem i bez niego, więc to nie on je powoduje. Obserwacja po pomiarze: strata w medianie przy `Q = 1` oraz w W2 i W3 to przesunięcie zapisów do najczęstszego slotu, bo średni czas slotu prawie się nie zmienia (ilorazy średnich od 0,981 do 1,005).
 
 Tekst predeklaracji nie mówił wprost, że reguła STOP-8 dotyczy tylko części H9; w części K6c przekracza ją komórka opisowa W8_Q08 z zapisem do pliku. README pomiaru opisuje to w sekcji „Jakość pomiaru”.
+
+## 2027-01-01 - R735: liczniki nierównych podziałów na 0.1.18 bez zmian; nazwy kont w logach workera; lipcowe przebiegi w repozytorium
+
+Trzy uzupełnienia przed przesunięciem pinu artefaktu na silnik 0.1.18 (retractordb #735). Żadne nie zmienia wyniku kampanii.
+
+**Nierówne podziały H9.** 36 przebiegów na paczkach `6d2fabdd43894f4a67e7e42e660a912016586b82` dało te same liczniki co 2026-12-18 na `806a2cce24475acd0bb316af3b95b77cead90db0`, bajt w bajt. Redukcje przy `Q = 8`: F9-R2 50,0% przy 6+2 i 0,0% przy 7+1, F9-X 50,0% przy 3+3+1+1 i 44,4% przy 5+1+1+1, F9-R1 50,0% przy każdym podziale. Katalog: `results_20270101_R735_H9_uneven/`.
+
+**Logi workera.** W `artifacts/R593/r593_worker_logs.tar.gz` i `artifacts/R735/r735_worker_logs.tar.gz` nazwy kont zastępuje `XXXX`, tak jak w tekstach na lustrze recenzenckim. Lustro podaje archiwa bez redakcji, więc logi trzeba przepisać przed spakowaniem. Poza nazwami nic się w nich nie zmieniło; stare i nowe sumy są w `artifacts/README.md`.
+
+**Lipcowe przebiegi.** Cztery przebiegi z 17 i 18 lipca 2026, które wtedy powtórzono, są teraz w `results_20260717_przebiegi_zastapione/`. Dotąd dziennik odsyłał do commita, którego nie dało się pobrać. Żadna liczba artykułu od nich nie zależy.

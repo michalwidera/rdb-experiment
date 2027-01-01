@@ -50,6 +50,17 @@ werdyktu (`*_p9/matrix/`) zostają, bo są małe i to one karmią `verdict.py`.
   `research_plan.md` §14.21. Tak samo `R593/r593_control/` dla powtórki R593
   i `R735/r735_control/` dla kampanii R735.
 
+## Nazwy kont w logach workera
+
+W `R593/r593_worker_logs.tar.gz` i `R735/r735_worker_logs.tar.gz` nazwy kont są od 2027-01-01 zastąpione znacznikiem `XXXX`, takim samym, jakiego lustro recenzenckie używa w tekstach. Lustro podaje archiwa bez redakcji, więc trzeba to zrobić przed dodaniem ich do repozytorium. **Logi z następnych kampanii przepisać tak samo, zanim zostaną spakowane.**
+
+Poza tymi miejscami nic się nie zmieniło: 20 z 31 i 17 z 29 wpisów ma podmienione nazwy, a reszta jest bajt w bajt taka jak przedtem. Nagłówki obu archiwów nie podają już właściciela plików.
+
+| Archiwum | SHA-256 do 2026-12-31 | SHA-256 od 2027-01-01 |
+|---|---|---|
+| `R593/r593_worker_logs.tar.gz` | `af408c6c496f77d407da5f72186c7037c67f475acbcfb4164685d39590dd704d` | `0e23ff85418508b3097da2527ab906ec3dc954f7326cc3e0c9244fbe2567b282` |
+| `R735/r735_worker_logs.tar.gz` | `fff1aa6d5b2a71e626c1a3c5c7b60c90819a4dbbbb273652f3dd5c533f54d783` | `0b4b761b0dd84618cb2c7f1f6b0d790ec65165df1e343279afb21d4a7028bf33` |
+
 ## Kontrola spójności
 
 ```bash
