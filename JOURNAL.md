@@ -4854,3 +4854,9 @@ Trzy uzupełnienia przed przesunięciem pinu artefaktu na silnik 0.1.18 (retract
 **Logi workera.** W `artifacts/R593/r593_worker_logs.tar.gz` i `artifacts/R735/r735_worker_logs.tar.gz` nazwy kont zastępuje `XXXX`, tak jak w tekstach na lustrze recenzenckim. Lustro podaje archiwa bez redakcji, więc logi trzeba przepisać przed spakowaniem. Poza nazwami nic się w nich nie zmieniło; stare i nowe sumy są w `artifacts/README.md`.
 
 **Lipcowe przebiegi.** Cztery przebiegi z 17 i 18 lipca 2026, które wtedy powtórzono, są teraz w `results_20260717_przebiegi_zastapione/`. Dotąd dziennik odsyłał do commita, którego nie dało się pobrać. Żadna liczba artykułu od nich nie zależy.
+
+## 2027-01-02 - R766: predeklaracja powtórki H9, K6c i kotwicy 360 Hz na silniku 0.1.19
+
+Artykuł i artefakt przechodzą na wydanie 0.1.19 (`803599b27377e04c0ff7848330a44ca996a6cc04`), bo w 0.1.18 przepisanie R2 mogło oddać zapytaniu wartości innego zapytania (retractordb #766). Trzy katalogi: `results_20270102_R766_H9/`, `results_20270102_R766_K6c/` i `results_20270102_R766_K18g/`, gałąź `experiment/20270102_R766`. Kryteria, progi, bloki, plany i dane są takie jak w R735; wyniki R735 są znane i predeklaracje je podają. Planów tych kampanii błąd #766 nie dotyczy.
+
+Przed pomiarem policzono, co zrobi sam rozrzut na niezmienionym silniku (`results_20270102_R766_H9/sensitivity.tsv`): H9 wychodzi wsparta w 94-96% symulowanych kampanii, ale trzy rodziny naraz tylko w 30-68%. Progów to nie zmienia.

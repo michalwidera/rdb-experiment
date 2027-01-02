@@ -1,0 +1,3 @@
+__pycache__/
+# Logi budowania profili (build_profiles.sh); harness wymaga czystego repozytorium.
+results/raw/
