@@ -136,6 +136,11 @@ Badanie czasowe wymaga:
 Brak któregokolwiek warunku zatrzymuje badanie. Skrypt nie może kontynuować
 w trybie zdegradowanym.
 
+Raspberry Pi 400 pracuje w czasie badań z aktywnym chłodzeniem. Skrypty tego
+nie sprawdzają, więc przy odtwarzaniu trzeba je zapewnić osobno. Skutek widać
+w zapisanych temperaturach: w kampaniach R735 najwyżej 37,5 °C (K6c) i 36,0 °C
+(H9).
+
 ## R8. Przebieg pojedynczego badania
 
 Pojedyncze badanie wykonuje kolejno:
