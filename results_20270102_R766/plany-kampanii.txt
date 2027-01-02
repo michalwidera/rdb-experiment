@@ -1,0 +1,4 @@
+H9: programow 21, profili 4, par wydrukow 84, rownych 84, nieudanych kompilacji 0; kontrola: DEFAULT i NO_R1_NO_R2 rozne w 18 programach
+H9, nierowne podzialy: programow 9, profili 4, par wydrukow 36, rownych 36, nieudanych kompilacji 0; kontrola: DEFAULT i NO_R1_NO_R2 rozne w 9 programach
+K6c: programow 276, profili 5, par wydrukow 1380, rownych 1380, nieudanych kompilacji 0; kontrola: DEFAULT i NO_R1_NO_R2 rozne w 162 programach
+PLANY KAMPANII BEZ ZMIAN

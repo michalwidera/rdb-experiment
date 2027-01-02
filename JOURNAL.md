@@ -4866,3 +4866,11 @@ Przed pomiarem policzono, co zrobi sam rozrzut na niezmienionym silniku (`result
 Sześć kryteriów zapisanych przed przebiegami zachodzi na `803599b27377e04c0ff7848330a44ca996a6cc04` (`results_20270102_R766/`). K24e i K24f dają na czterech ziarnach te same obserwacje bajt w bajt, 67 przebiegów i 48 drzew artefaktów ma te same pliki co na 0.1.18, a tryb dowodowy i zgodność z dokumentacją przechodzą. Z 757 planów korpusu 755 ma ten sam wydruk. Dwa różnią się samym numerem w nazwie pola z `SELECT *`, co zapowiadał opis wydania (retractordb #738). Żaden plan przyjmowany na 0.1.18 nie jest odrzucany na 0.1.19.
 
 Poprawka #766 nie zmienia więc planów ani danych artykułu. Otwarte zostają tylko czasy, które mierzą kampanie R766 na pi400.
+
+## 2027-01-02 - R766: nierówne podziały H9 i plany kampanii na silniku 0.1.19 bez zmian
+
+**Nierówne podziały H9.** 36 przebiegów na paczkach `803599b27377e04c0ff7848330a44ca996a6cc04` dało te same liczniki co na `6d2fabdd43894f4a67e7e42e660a912016586b82`, bajt w bajt. Redukcje przy `Q = 8` zostają: F9-R2 50,0% przy 6+2 i 0,0% przy 7+1, F9-X 50,0% przy 3+3+1+1 i 44,4% przy 5+1+1+1, F9-R1 50,0% przy każdym podziale. Katalog: `results_20270102_R766_H9_uneven/`.
+
+**Plany kampanii.** Naprawa #766 nie zmieniła żadnego planu H9, nierównych podziałów ani K6c: 1500 z 1500 par wydruków `-c` z 0.1.18 i 0.1.19 jest równych (`results_20270102_R766/plany-kampanii.txt`). Kampanie czasu R766 mierzą więc te same plany co R735.
+
+Binarki obu sprawdzeń pochodzą z paczek w `rdb-binaries`; paczki 0.1.19 są tam od commita `483bb38e9d0255b2e85fd765e699d519e39c0db0`. Wyjątkiem jest profil OFF kampanii K6c, który nie ma paczki i został zbudowany lokalnie.

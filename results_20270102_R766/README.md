@@ -72,4 +72,10 @@ Wynik jest **POTWIERDZONY**, gdy wszystkie warunki zachodzą jednocześnie:
 
 **Klasyfikator [`tools/roznice.py`](tools/roznice.py) powstał po przebiegu kontroli**, więc nie ma go na liście narzędzi w kryteriach. Sprawdza on przyczynę #738 mechanicznie: samo przenumerowanie pól od zera w każdym zapytaniu ma zamienić wydruk pinu w wydruk R znak w znak. Ma 13 własnych kontroli, w tym 9 negatywnych. Pierwsza jego wersja liczyła numer osobno dla każdej nazwy strumienia i odmówiła planowi `crash_revread_97`, w którym jest suma strumieni; numer jest pozycją w całym rekordzie (`src/retractor/lib/compiler.cpp`, w. 1147 na R).
 
-Tego katalogu nie dotyczą nierówne podziały H9. Ich powtórka czeka na paczki R w `rdb-binaries`.
+## Plany kampanii czasu na obu silnikach
+
+Kampanie czasu R766 powtarzają programy kampanii R735. [`tools/plany_kampanii.py`](tools/plany_kampanii.py) sprawdza, czy naprawa #766 zmieniła którykolwiek z ich planów: kompiluje każdy program pinem i R w tym samym profilu i porównuje cały wydruk `-c` bajt w bajt. Wszystkie 1500 par wydruków jest równych: 84 w H9 (21 programów, 4 profile), 36 w nierównych podziałach H9 (9 programów, 4 profile) i 1380 w K6c (276 programów, czyli 46 w sześciu skalach kalibracji, 5 profili). Wydruk: [`plany-kampanii.txt`](plany-kampanii.txt).
+
+Kontrola czułości: wydruki profilu z R1 i R2 oraz profilu bez nich różnią się w 18 programach H9, 9 programach nierównych podziałów i 162 programach K6c, więc porównanie widzi zmianę planu. Binarki czterech profili pochodzą z paczek w `rdb-binaries`. Profil OFF kampanii K6c nie ma paczki; jego binarki zbudowano lokalnie, SHA-256 `4ebd523bf5a7db90ac90b3c2cf430cdfc65a5db31430334012fdf17d007bc684` na pinie i `88e2ec775e08d442847160327c7f81048a8882248a49461bb760bd862d921a38` na R. To sprawdzenie powstało po zapisaniu kryteriów i do nich nie należy.
+
+Nierówne podziały H9 mają osobny katalog: [`results_20270102_R766_H9_uneven/`](../results_20270102_R766_H9_uneven/).
