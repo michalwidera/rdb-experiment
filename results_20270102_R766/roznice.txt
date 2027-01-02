@@ -1,0 +1,27 @@
+$ roznice.py --self-test
+ok  ten sam wydruk: rowne
+ok  numery od zera w drugim zapytaniu: numer pola z SELECT * liczony od zera w zapytaniu (#738)
+ok  inny typ pola: INNE
+ok  inna nazwa strumienia: INNE
+ok  brak pola: INNE
+ok  pola w odwrotnej kolejnosci: INNE
+ok  silnik nadal liczy przez caly plan: INNE
+ok  inny program zapytania: INNE
+ok  suma: numer jest pozycja w calym rekordzie: numer pola z SELECT * liczony od zera w zapytaniu (#738)
+ok  suma liczona osobno dla kazdej nazwy: INNE
+ok  -m: ta sama zmiana nazwy: numer pola z SELECT * liczony od zera w zapytaniu (#738)
+ok  -m: inny program pola: INNE
+ok  -m: zmiana w innym wezle: INNE
+self-test: 13 z 13
+
+$ roznice.py <katalog --work>
+plans exp/results_20260803_K24/evidence/crash_revread_80.rql: numer pola z SELECT * liczony od zera w zapytaniu (#738)
+    s0_3: INTEGER -> s0_0: INTEGER
+plans exp/results_20260803_K24/evidence/crash_revread_97.rql: numer pola z SELECT * liczony od zera w zapytaniu (#738)
+    s1_1: INTEGER -> s1_0: INTEGER
+    s0_2: INTEGER -> s0_0: INTEGER
+plans: wydrukow 757; {'numer pola z SELECT * liczony od zera w zapytaniu (#738)': 2, 'rowne': 755}
+runs: pozycji 67; pliki: {'rowne': 3945}
+artifacts: pozycji 48; pliki: {'rowne': 3075}
+runs, kody wyjscia (pin, silnik): {('rc=0', 'rc=0'): 67}
+WYNIK: jedna zapowiedziana przyczyna (#738)

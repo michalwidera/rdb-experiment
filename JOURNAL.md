@@ -4860,3 +4860,9 @@ Trzy uzupełnienia przed przesunięciem pinu artefaktu na silnik 0.1.18 (retract
 Artykuł i artefakt przechodzą na wydanie 0.1.19 (`803599b27377e04c0ff7848330a44ca996a6cc04`), bo w 0.1.18 przepisanie R2 mogło oddać zapytaniu wartości innego zapytania (retractordb #766). Trzy katalogi: `results_20270102_R766_H9/`, `results_20270102_R766_K6c/` i `results_20270102_R766_K18g/`, gałąź `experiment/20270102_R766`. Kryteria, progi, bloki, plany i dane są takie jak w R735; wyniki R735 są znane i predeklaracje je podają. Planów tych kampanii błąd #766 nie dotyczy.
 
 Przed pomiarem policzono, co zrobi sam rozrzut na niezmienionym silniku (`results_20270102_R766_H9/sensitivity.tsv`): H9 wychodzi wsparta w 94-96% symulowanych kampanii, ale trzy rodziny naraz tylko w 30-68%. Progów to nie zmienia.
+
+## 2027-01-02 - R766: produkty artykułu bez czasu na silniku 0.1.19 potwierdzone
+
+Sześć kryteriów zapisanych przed przebiegami zachodzi na `803599b27377e04c0ff7848330a44ca996a6cc04` (`results_20270102_R766/`). K24e i K24f dają na czterech ziarnach te same obserwacje bajt w bajt, 67 przebiegów i 48 drzew artefaktów ma te same pliki co na 0.1.18, a tryb dowodowy i zgodność z dokumentacją przechodzą. Z 757 planów korpusu 755 ma ten sam wydruk. Dwa różnią się samym numerem w nazwie pola z `SELECT *`, co zapowiadał opis wydania (retractordb #738). Żaden plan przyjmowany na 0.1.18 nie jest odrzucany na 0.1.19.
+
+Poprawka #766 nie zmienia więc planów ani danych artykułu. Otwarte zostają tylko czasy, które mierzą kampanie R766 na pi400.

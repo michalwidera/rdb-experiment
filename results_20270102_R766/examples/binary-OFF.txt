@@ -1,0 +1,11 @@
+OFF <github>/retractordb/build/paper-arxiv-11/silnik-0.1.19/build/R766-Ablation-alloff/src/retractor/xretractor
+<github>/retractordb/build/paper-arxiv-11/silnik-0.1.19/build/R766-Ablation-alloff/src/retractor/xretractor - compiler & data processing tool.
+
+Usage: <github>/retractordb/build/paper-arxiv-11/silnik-0.1.19/build/R766-Ablation-alloff/src/retractor/xretractor queryfile [option]
+RDB_OPT_DEDUP_SUBSTRATES=OFF
+RDB_OPT_SHARE_EQUIVALENT_SELECTS=OFF
+RDB_OPT_COMMUTATIVE_ADD=OFF
+RDB_OPT_FACTOR_MATCHED_HASH_TIMEMOVES=OFF
+RDB_BENCH_PROBE=OFF
+RDB_OPT_SIMPLIFY_EXPRESSIONS=OFF
+003f3bc18e9371df2391a0c4d0f41e5b2aad85b60ee2d6e367d17d5d99d0341b  <github>/retractordb/build/paper-arxiv-11/silnik-0.1.19/build/R766-Ablation-alloff/src/retractor/xretractor

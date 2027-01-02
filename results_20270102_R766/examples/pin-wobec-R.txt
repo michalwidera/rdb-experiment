@@ -1,0 +1,3 @@
+examples/issue-set/multi-read/issue-multiple-read-form-one-file.rql [-c -q]: numer pola z SELECT * liczony od zera w zapytaniu (#738)
+examples/issue-set/multi-read/issue-multiple-read-form-one-file.rql [-c -m -q]: numer pola z SELECT * liczony od zera w zapytaniu (#738)
+27 programow, 54 wydrukow: {'rowne': 52, 'numer pola z SELECT * liczony od zera w zapytaniu (#738)': 2}

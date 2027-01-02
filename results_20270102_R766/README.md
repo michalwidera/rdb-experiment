@@ -51,4 +51,25 @@ Wynik jest **POTWIERDZONY**, gdy wszystkie warunki zachodzą jednocześnie:
 
 ## Stan
 
-Kryteria zapisane 2027-01-02, przed przebiegami.
+**POTWIERDZONY 2027-01-02: wszystkie sześć kryteriów zachodzi na R `803599b27377e04c0ff7848330a44ca996a6cc04`.** Kryteria zapisał commit `3f71afa7bdf2f5ec1b3382877a8fbc341a9cb384`, przed przebiegami. Żaden przebieg nie był powtarzany.
+
+1. **K24e:** ziarno `20260818` 35 835 obserwacji, ziarno `20260820` 35 703, oba bajt w bajt jak zapisane CSV.
+2. **K24f:** ziarno `20260912` 36 162 obserwacje, ziarno `20260913` 36 089, oba bajt w bajt jak zapisane CSV.
+3. **Zgodność wsteczna:** dwie różnice w 757 planach, obie z zapowiedzianej przyczyny #738. Skrypt kontroli zakończył się kodem 1, bo plik akceptacji jest pusty. Wyciągi: [`compat-summary.txt`](compat-summary.txt), [`roznice.txt`](roznice.txt).
+
+   | Grupa | Pozycje | Równe | Różne | Uwagi |
+   |---|---|---|---|---|
+   | `plans` | 757 | 755 | 2 | w tym 36 planów, które odrzucają oba silniki, z tym samym wynikiem; żaden plan przyjmowany na pinie nie jest odrzucany na R |
+   | `runs` | 67 | 67 | 0 | 3945 plików równych, kody wyjścia równe w 67 z 67 |
+   | `artifacts` | 48 | 48 | 0 | 3075 plików równych |
+   | `g3` | 13 | 13 | 0 | |
+   | `ecg` | 1 | 1 | 0 | trzy kanały po 400 próbek, bez NULL, piki MLII `x=122,365` |
+
+   Dwa różne plany to `crash_revread_80.rql` i `crash_revread_97.rql` z `results_20260803_K24/evidence/`. W zapytaniach `SELECT * ... FROM s0` i `FROM s1` pole nazywa się teraz `s0_0` i `s1_0`, a na pinie `s0_3`, `s0_2` i `s1_1`. Typy, programy pól i układ rekordu są te same. Replay K18: 67 plików równych między pinem a R i między dwoma przebiegami R.
+4. **Przykłady:** 27 z 27 programów kompiluje się all-on i all-off w obu trybach, stdout bajtowo identyczny ON/OFF; trzy kontrole pozytywne dają różne listingi. Opisowo, wobec pinu: 26 programów ma ten sam wydruk w obu trybach, a `issue-multiple-read-form-one-file` różni się jednym numerem w nazwie pola (#738). Dowody: [`examples/`](examples/).
+5. **Tryb dowodowy:** `./render.sh` w świeżym katalogu drukuje `AKSJOMATY: OK` (376 twierdzeń) i kończy się `DOWODY: OK`, bez ostrzeżeń i `sorry`. `test/proof_manifest.tsv`: 269 twierdzeń, 142 TEST, 127 poza zakresem, 0 niepokrytych; wiersze TEST wskazują 77 testów, wszystkie wśród 80 zaliczonych testów `ut_proofOracle`. Lean v4.37.0. Dowód: [`proofs/summary.txt`](proofs/summary.txt).
+6. **Dokumentacja:** `doc_drift_scalar_functions` `ZGODNY`, 21 funkcji w dwóch dokumentacjach. Dowód: [`docs/summary.txt`](docs/summary.txt).
+
+**Klasyfikator [`tools/roznice.py`](tools/roznice.py) powstał po przebiegu kontroli**, więc nie ma go na liście narzędzi w kryteriach. Sprawdza on przyczynę #738 mechanicznie: samo przenumerowanie pól od zera w każdym zapytaniu ma zamienić wydruk pinu w wydruk R znak w znak. Ma 13 własnych kontroli, w tym 9 negatywnych. Pierwsza jego wersja liczyła numer osobno dla każdej nazwy strumienia i odmówiła planowi `crash_revread_97`, w którym jest suma strumieni; numer jest pozycją w całym rekordzie (`src/retractor/lib/compiler.cpp`, w. 1147 na R).
+
+Tego katalogu nie dotyczą nierówne podziały H9. Ich powtórka czeka na paczki R w `rdb-binaries`.
