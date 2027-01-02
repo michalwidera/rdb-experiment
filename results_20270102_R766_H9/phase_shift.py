@@ -13,9 +13,11 @@ liczy wiec obie roznice w mikrosekundach, z tych samych blokow i tych samych los
 Porownania w kazdej z czterech komorek (F9-R1 i F9-X, Q = 1 i Q = 2): cena, czyli DEFAULT wobec
 ablacji minimalnej, oraz dwie kontrole o identycznych planach, ktore pokazuja sam rozrzut pomiaru.
 
-Regula czytania (README, "Analizy opisowe"): slowa "glownie" o przesunieciu wolno uzyc tylko
-wtedy, gdy w kazdej z czterech komorek dolna granica median_shift przekracza 0, a
-share_mean_below_half wynosi co najmniej 0,95. Regula nie dotyczy werdyktu H9.
+Regula czytania (README, "Analizy opisowe"), zapisywana do phase_shift_rule.tsv: slowa "glownie"
+o przesunieciu wolno uzyc tylko wtedy, gdy w kazdej z czterech komorek dolna granica median_shift
+przekracza 0, a share_mean_below_half wynosi co najmniej 0,95 (mostly_allowed). Gdy zachodzi tylko
+pierwszy warunek, wolno napisac, ze wzrost jest zgodny z przesunieciem (consistent_allowed).
+Regula nie dotyczy werdyktu H9.
 
 Statystyka pochodzi z ``verdict.py`` (ziarno, 10 000 replikacji, losowanie blokow, percentyle).
 ``--selftest-r735 KATALOG_RAW`` liczy to samo na surowych danych R735 i porownuje z liczbami
@@ -89,9 +91,16 @@ def shift_rows(probes, workers):
 
 def rule_rows(rows):
     price = [row for row in rows if row["comparison"] == "price"]
-    met = [float(row["median_ci_low_us"]) > 0 and float(row["share_mean_below_half"]) >= MINIMUM_SHARE for row in price]
-    return [{"key": "cells_meeting_rule", "value": f"{sum(met)}/{len(CELLS)}"},
-            {"key": "mostly_allowed", "value": "yes" if len(met) == len(CELLS) and all(met) else "no"}]
+    rises = [float(row["median_ci_low_us"]) > 0 for row in price]
+    mostly = [rise and float(row["share_mean_below_half"]) >= MINIMUM_SHARE for rise, row in zip(rises, price)]
+
+    def verdict_of(cells):
+        return "yes" if len(cells) == len(CELLS) and all(cells) else "no"
+
+    return [{"key": "cells_meeting_rule", "value": f"{sum(mostly)}/{len(CELLS)}"},
+            {"key": "mostly_allowed", "value": verdict_of(mostly)},
+            {"key": "cells_with_median_rise", "value": f"{sum(rises)}/{len(CELLS)}"},
+            {"key": "consistent_allowed", "value": verdict_of(rises)}]
 
 
 def analyse(raw, timing_path, out, workers):

@@ -90,7 +90,7 @@ Między `6d2fabdd` a `803599b2` jest 36 commitów. Mierzonego slotu dotyczą po�
 
 **Nowa jest jedna analiza, `phase_shift.py`.** Artykuł pisze, że przy `Q = 1` i `Q = 2` R1 podnosi medianę głównie dlatego, że przesuwa pracę między slotami. Przesunięcie zmienia medianę, a średnią zostawia; dodana praca podnosi obie. Skrypt liczy w czterech komórkach (F9-R1 i F9-X, `Q = 1` i `Q = 2`) różnicę median i różnicę średnich w mikrosekundach, z tych samych 10 000 losowań bloków co cena. Obok podaje te same liczby dla dwóch par profili o identycznych planach.
 
-Reguła użycia: słowo „głównie” może zostać tylko wtedy, gdy w każdej z czterech komórek dolna granica różnicy median przekracza 0, a w co najmniej 95% losowań średnia rośnie o mniej niż połowę wzrostu mediany. W przeciwnym razie artykuł podaje same liczby, bez przypisania przyczyny. Na danych R735 regułę spełnia jedna komórka z czterech, więc przy rozrzucie takim jak w R735 ma ona małą moc. Na danych K26v3, gdzie przesunięcie było wielokrotnie większe, spełniają ją cztery z czterech.
+Reguła użycia ma trzy stopnie. Słowo „głównie” może zostać tylko wtedy, gdy w każdej z czterech komórek dolna granica różnicy median przekracza 0, a w co najmniej 95% losowań średnia rośnie o mniej niż połowę wzrostu mediany. Gdy w czterech komórkach zachodzi tylko pierwszy warunek, artykuł może napisać najwyżej, że wzrost jest zgodny z przesunięciem pracy między slotami. W pozostałych przypadkach podaje same liczby. Wynik reguły zapisuje `phase_shift_rule.tsv`. Na danych R735 regułę spełnia jedna komórka z czterech, więc przy rozrzucie takim jak w R735 ma ona małą moc. Na danych K26v3, gdzie przesunięcie było wielokrotnie większe, spełniają ją cztery z czterech.
 
 ## Granica twierdzenia
 
